@@ -12,6 +12,7 @@
 
 #import "WhiteObject.h"
 #import "WhiteAppParam.h"
+#import "WhiteAppState.h"
 #import "WhiteAppSyncAttributes.h"
 #import "WhiteCameraBound.h"
 #import "WhiteCameraConfig.h"
@@ -29,6 +30,7 @@
 #import "WhiteScene.h"
 #import "WhiteSceneState.h"
 #import "WhiteSlideCustomLink.h"
+#import "WhiteSlidePageState.h"
 #import "WhiteWindowParams.h"
 #import "WhiteProjectorPolling.h"
 #import "WhiteProjectorQueryResult.h"
@@ -67,6 +69,7 @@
 #import "WhiteRoomConfig.h"
 #import "WhiteRoomState.h"
 #import "WhiteSDK+Room.h"
+#import "WhiteUnifiedPageState.h"
 #import "WhiteWindowDocsEventOptions.h"
 #import "WritableDetectRoom.h"
 #import "WhitePlayer.h"

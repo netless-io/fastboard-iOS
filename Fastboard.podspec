@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'Fastboard'
-  s.version          = '1.4.5'
+  s.version          = '1.4.6'
   s.summary          = 'Quickly create a whiteboard interface for iOS'
 
   s.description      = <<-DESC
@@ -14,12 +14,12 @@ Pod::Spec.new do |s|
   s.source           = { :git => 'https://github.com/netless-io/fastboard-iOS.git', :tag => s.version.to_s }
 
   s.swift_version = '5.0'
-  s.ios.deployment_target = '11.0'
+  s.ios.deployment_target = '12.0'
   
   s.subspec 'core' do |core|
     core.source_files = 'Fastboard/Classes/**/*'
     core.exclude_files = 'Fastboard/Classes/include'
-    core.dependency 'Whiteboard', '~> 2.16.129'
+    core.dependency 'Whiteboard', '2.16.145'
     core.resource_bundles = {
       'Icons' => ['Fastboard/Assets/*.xcassets'],
       'LocalizedStrings' => ['Fastboard/Assets/*.lproj/*.strings']

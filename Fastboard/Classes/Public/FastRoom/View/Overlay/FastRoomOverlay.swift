@@ -20,6 +20,10 @@ public protocol FastRoomOverlay: FastPanelControl {
     func setupWith(room: WhiteRoom, fastboardView: FastRoomView, direction: OperationBarDirection)
     
     func invalidAllLayout()
+
+    /// Release controls and room references before leaving or rebinding a room.
+    /// Custom overlays should implement this to support reuse of a FastRoom.
+    @objc optional func tearDown()
     
     func updateControlBarLayout(direction: OperationBarDirection)
     

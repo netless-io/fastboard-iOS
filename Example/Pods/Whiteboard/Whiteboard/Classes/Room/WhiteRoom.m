@@ -112,7 +112,13 @@
 
 - (void)prepareForApplePencilDrawOnly:(BOOL)drawOnly
 {
+    [self.applePencilDrawHandler invalidate];
     self.applePencilDrawHandler = [[ApplePencilDrawHandler alloc] initWithRoom:self drawOnlyPencil:drawOnly];
+}
+
+- (void)dealloc
+{
+    [self.applePencilDrawHandler invalidate];
 }
 
 #pragma mark - Set Action
@@ -142,6 +148,9 @@
 {
     self.disconnectedBySelf = YES;
     [self.applePencilDrawHandler recoverApplianceFromTempRemove];
+    // Disconnect can leave the room retained after another room takes the WebView.
+    [self.applePencilDrawHandler invalidate];
+    self.applePencilDrawHandler = nil;
     [self.bridge callHandler:@"room.disconnect" completionHandler:^(id  _Nullable value) {
         if (completeHandler) {
             completeHandler();
@@ -195,6 +204,16 @@
 - (void)setWindowManagerWithAttributes:(NSDictionary *)attributes
 {
     [self.bridge callHandler:@"room.setWindowManagerAttributes" arguments:@[attributes]];
+}
+
+- (void)setWindowBoxState:(WhiteWindowBoxState)state
+{
+    if (![state isEqualToString:WhiteWindowBoxStateNormal] &&
+        ![state isEqualToString:WhiteWindowBoxStateMini] &&
+        ![state isEqualToString:WhiteWindowBoxStateMax]) {
+        return;
+    }
+    [self.bridge callHandler:@"room.setWindowBoxState" arguments:@[state]];
 }
 
 - (void)putScenes:(NSString *)dir scenes:(NSArray<WhiteScene *> *)scenes index:(NSUInteger)index
@@ -412,6 +431,11 @@
     self.delay = delay;
 }
 
+- (void)setSyncMode:(BOOL)useSyncMode
+{
+    [self.bridge callHandler:@"room.syncMode" arguments:@[@(useSyncMode)]];
+}
+
 #pragma mark - Custom Event
 
 - (void)dispatchMagixEvent:(NSString *)eventName payload:(NSDictionary *)payload;
@@ -563,6 +587,9 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
 
 #pragma mark - WKNavigationDelegate
 - (void)webViewWebContentProcessDidTerminate:(WKWebView *)webView {
+    if ([webView isKindOfClass:[WhiteBoardView class]]) {
+        [(WhiteBoardView *)webView logDebugViewStateWithReason:@"webViewWebContentProcessDidTerminate" force:YES];
+    }
     [self updatePhase:WhiteRoomPhaseDisconnected];
     if ([self.bridge.roomCallbacks.delegate respondsToSelector:@selector(fireRoomStateChanged:)]) {
         [self.bridge.roomCallbacks.delegate firePhaseChanged:WhiteRoomPhaseDisconnected];
@@ -614,12 +641,14 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
                 if ([self.bridge.commonCallbacks.delegate respondsToSelector:@selector(endRecoveringFromMemoryIssues:)]) {
                     [weakSelf.bridge.commonCallbacks.delegate endRecoveringFromMemoryIssues:TRUE];
                 }
+                [weakSelf.bridge logDebugViewStateWithReason:@"reloadFromCrash.success" force:YES];
             }];
         } else {
             // 失败后就不再继续
             if ([self.bridge.commonCallbacks.delegate respondsToSelector:@selector(endRecoveringFromMemoryIssues:)]) {
                 [weakSelf.bridge.commonCallbacks.delegate endRecoveringFromMemoryIssues:FALSE];
             }
+            [weakSelf.bridge logDebugViewStateWithReason:@"reloadFromCrash.failed" force:YES];
         }
     }];
 }
@@ -630,13 +659,26 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
     [self.bridge callHandler:@"room.disableWindowOperation" arguments:@[@(disable)]];
 }
 
-- (void)addApp:(WhiteAppParam *)appParams completionHandler:(void (^)(NSString *appId))completionHandler;
+- (void)addApp:(WhiteAppParam *)appParams completionHandler:(void (^)(NSString * _Nullable appId))completionHandler;
 {
-    [self.bridge callHandler:@"room.addApp" arguments:@[appParams.kind, appParams.options, appParams.attrs] completionHandler:^(id  _Nullable value) {
+    [self.bridge callHandler:@"room.addApp" arguments:@[appParams.kind, appParams.options, appParams.resolvedAttrs] completionHandler:^(id  _Nullable value) {
         if (completionHandler) {
-            completionHandler(value);
+            NSString *appId = [value isKindOfClass:NSString.class] ? value : nil;
+            if ([appId hasPrefix:@"{"]) {
+                NSData *data = [appId dataUsingEncoding:NSUTF8StringEncoding];
+                NSDictionary *dict = data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+                if ([dict isKindOfClass:NSDictionary.class] && dict[@"__error"]) {
+                    appId = nil;
+                }
+            }
+            completionHandler(appId.length > 0 ? appId : nil);
         }
     }];
+}
+
+- (void)fitOriginSizeAndCamera
+{
+    [self.bridge callHandler:@"room.fitOriginSizeAndCamera" arguments:@[]];
 }
 
 - (void)closeApp:(NSString *)appId completionHandler:(void (^)(void))completionHandler {
@@ -649,6 +691,14 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
 
 - (void)focusApp:(NSString *)appId {
     [self.bridge callHandler:@"room.focusApp" arguments:@[appId]];
+}
+
+- (void)focusApp:(NSString *)appId completionHandler:(void (^)(BOOL committed))completionHandler {
+    [self.bridge callHandler:@"room.focusApp" arguments:@[appId] completionHandler:^(id _Nullable value) {
+        if (completionHandler) {
+            completionHandler([value respondsToSelector:@selector(boolValue)] && [value boolValue]);
+        }
+    }];
 }
 
 - (void)queryAllAppsWithCompletionHandler:(void (^)(NSDictionary<NSString *, WhiteAppSyncAttributes *> *apps, NSError * _Nullable error))completionHandler {
@@ -685,22 +735,91 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
             completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-1000 userInfo:userInfo]);
             return;
         }
-        WhiteAppSyncAttributes* result = [WhiteAppSyncAttributes _white_yy_modelWithJSON:value];
+        WhiteAppSyncAttributes* result = [WhiteAppSyncAttributes _white_yy_modelWithJSON:dict];
         completionHandler(result, nil);
     }];
 }
 
-- (void)dispatchDocsEvent:(WhiteWindowDocsEventKey)docsEvent options:(WhiteWindowDocsEventOptions *)options completionHandler:(void (^)(bool))completionHandler {
+- (void)dispatchDocsEvent:(WhiteWindowDocsEventKey)docsEvent options:(WhiteWindowDocsEventOptions *)options completionHandler:(void (^)(WhiteDispatchDocsEventResult *))completionHandler {
     WhiteWindowDocsEventOptions *ops = options;
     if (!ops) {
         ops = [[WhiteWindowDocsEventOptions alloc] init];
     }
-    [self.bridge callHandler:@"room.dispatchDocsEvent" arguments:@[docsEvent, ops] completionHandler:^(id  _Nullable value) {
-        if ([value isKindOfClass:[NSNumber class]]) {
-            return completionHandler([(NSNumber *)value boolValue]);
-        } else {
-            completionHandler(NO);
+    [self.bridge callHandler:@"room.dispatchDocsEvent" arguments:@[docsEvent, ops] completionHandler:^(id _Nullable value) {
+        NSDictionary *dict = nil;
+        if ([value isKindOfClass:NSString.class]) {
+            NSData *data = [(NSString *)value dataUsingEncoding:NSUTF8StringEncoding];
+            dict = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+        } else if ([value isKindOfClass:NSDictionary.class]) {
+            dict = value;
         }
+        if (![dict isKindOfClass:NSDictionary.class] || ![dict[@"accepted"] isKindOfClass:NSNumber.class]) {
+            dict = @{
+                @"accepted": @NO,
+                @"reason": WhiteDispatchDocsEventFailureReasonCommandFailed,
+                @"message": @"Invalid dispatchDocsEvent response",
+            };
+        }
+        completionHandler([WhiteDispatchDocsEventResult _white_yy_modelWithJSON:dict]);
+    }];
+}
+
+- (void)querySlidePageStateWithCompletionHandler:(void (^)(WhiteSlidePageState * _Nullable, NSError * _Nullable))completionHandler
+{
+    [self querySlidePageState:nil completionHandler:completionHandler];
+}
+
+- (void)querySlidePageState:(NSString *)appId completionHandler:(void (^)(WhiteSlidePageState * _Nullable, NSError * _Nullable))completionHandler
+{
+    NSArray *args = appId ? @[appId] : @[[NSNull null]];
+    [self.bridge callHandler:@"room.querySlidePageState" arguments:args completionHandler:^(id  _Nullable value) {
+        NSDictionary *dict = nil;
+        if ([value isKindOfClass:[NSString class]]) {
+            NSData *data = [(NSString *)value dataUsingEncoding:NSUTF8StringEncoding];
+            dict = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+        } else if ([value isKindOfClass:[NSDictionary class]]) {
+            dict = value;
+        }
+        if (![dict isKindOfClass:[NSDictionary class]]) {
+            NSDictionary *userInfo = @{
+                NSLocalizedDescriptionKey: @"Invalid slide page state response",
+                NSDebugDescriptionErrorKey: [NSString stringWithFormat:@"%@", value ?: @"nil"]
+            };
+            completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-1000 userInfo:userInfo]);
+            return;
+        }
+        NSDictionary *error = dict[@"__error"];
+        if (error) {
+            NSString *desc = error[@"message"] ? : @"";
+            NSString *description = error[@"jsStack"] ? : @"";
+            NSDictionary *userInfo = @{NSLocalizedDescriptionKey: desc, NSDebugDescriptionErrorKey: description};
+            completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-1000 userInfo:userInfo]);
+            return;
+        }
+        WhiteSlidePageState *result = [WhiteSlidePageState _white_yy_modelWithJSON:dict];
+        completionHandler(result, nil);
+    }];
+}
+
+- (void)getPageState:(WhiteWindowPageStateOptions *)options completionHandler:(void (^)(WhiteUnifiedPageState * _Nullable, NSError * _Nullable))completionHandler {
+    WhiteWindowPageStateOptions *ops = options ?: [[WhiteWindowPageStateOptions alloc] init];
+    [self.bridge callHandler:@"room.getPageState" arguments:@[ops] completionHandler:^(id _Nullable value) {
+        NSDictionary *dict = nil;
+        if ([value isKindOfClass:NSString.class]) {
+            dict = [NSJSONSerialization JSONObjectWithData:[value dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
+        } else if ([value isKindOfClass:NSDictionary.class]) {
+            dict = value;
+        }
+        NSDictionary *error = dict[@"__error"];
+        if (error) {
+            completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-1000 userInfo:@{NSLocalizedDescriptionKey: error[@"message"] ?: @"getPageState failed"}]);
+            return;
+        }
+        if (![dict isKindOfClass:NSDictionary.class]) {
+            completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-1000 userInfo:@{NSLocalizedDescriptionKey: @"Invalid page state response"}]);
+            return;
+        }
+        completionHandler([WhiteUnifiedPageState _white_yy_modelWithJSON:dict], nil);
     }];
 }
 

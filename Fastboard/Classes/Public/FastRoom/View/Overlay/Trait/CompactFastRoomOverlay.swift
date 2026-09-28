@@ -64,17 +64,27 @@ open class CompactFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     
     public func invalidAllLayout() {
         allConstraints.forEach { $0.isActive = false }
+        allConstraints.removeAll()
         operationLeftConstraint = nil
         operationRightConstraint = nil
     }
     
     open func update(boxState: WhiteWindowBoxState?) {}
+
+    private var panelsHidden = false
+
+    public func tearDown() {
+        invalidAllLayout()
+        totalPanels.forEach { $0.tearDown() }
+        showReconnectingView(false)
+    }
     
     var allConstraints: [NSLayoutConstraint] = []
     var operationLeftConstraint: NSLayoutConstraint?
     var operationRightConstraint: NSLayoutConstraint?
     
     public func setupWith(room: WhiteRoom, fastboardView: FastRoomView, direction: OperationBarDirection) {
+        tearDown()
         let colorView = colorAndStrokePanel.setup(room: room)
         let operationView = operationPanel.setup(room: room)
         let deleteView = deleteSelectionPanel.setup(room: room)
@@ -124,6 +134,7 @@ open class CompactFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
         allConstraints.append(contentsOf: generatedConstraints)
         
         updateControlBarLayout(direction: direction)
+        setAllPanel(hide: panelsHidden)
     }
     
     open func updateControlBarLayout(direction: OperationBarDirection) {
@@ -184,8 +195,10 @@ open class CompactFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     }
     
     public func setAllPanel(hide: Bool) {
+        panelsHidden = hide
+        totalPanels.forEach { $0.view?.isHidden = hide }
         if hide {
-            totalPanels.forEach { $0.view?.isHidden = hide }
+            totalPanels.forEach { $0.dismissAllSubPanels(except: nil) }
         } else {
             if let displayStyle = displayStyle {
                 updateDisplayStyle(displayStyle)
@@ -258,6 +271,10 @@ open class CompactFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     }
     
     func updateDisplayStyle(_ style: DisplayStyle) {
+        guard !panelsHidden else {
+            totalPanels.forEach { $0.view?.isHidden = true }
+            return
+        }
         undoRedoPanel.view?.isHidden = false
         operationPanel.view?.isHidden = false
         colorAndStrokePanel.view?.isHidden = style.contains(.hideColor)

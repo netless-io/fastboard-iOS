@@ -26,7 +26,7 @@ public class IndicatorItem: FastRoomOperationItem {
         self.identifier = identifier
     }
     public var action: ((WhiteRoom, Any?) -> Void) = { _, _ in return }
-    public var room: WhiteRoom? = nil
+    public weak var room: WhiteRoom? = nil
     public var associatedView: UIView?
     public var identifier: String?
     public func buildView(interrupter: ((FastRoomOperationItem) -> Void)?) -> UIView {
@@ -63,6 +63,7 @@ public class JustExecutionItem: FastRoomOperationItem {
     @objc func onClick(sender: Any?) {
         guard let room = room else { return }
         interrupter?(self)
+        guard self.room === room else { return }
         action(room, sender)
     }
     
@@ -108,6 +109,7 @@ public class SliderOperationItem: FastRoomOperationItem {
         guard let room = room else { return }
         self.value = sender.value
         interrupter?(self)
+        guard self.room === room else { return }
         action(room, sender.value)
     }
     
@@ -135,7 +137,7 @@ public class ColorItem: FastRoomOperationItem {
     }
     
     public let color: UIColor
-    public var room: WhiteRoom?
+    public weak var room: WhiteRoom?
     var interrupter: ((FastRoomOperationItem)->Void)?
     public var identifier: String?
     public var associatedView: UIView? { button }
@@ -151,6 +153,7 @@ public class ColorItem: FastRoomOperationItem {
     @objc func onClick() {
         guard let room = room else { return }
         interrupter?(self)
+        guard self.room === room else { return }
         button.isSelected = true
         action(room, nil)
     }
@@ -191,7 +194,9 @@ public class ApplianceItem: FastRoomOperationItem {
     @objc func onClick(_ sender: UIButton) {
         guard let room = room else { return }
         interrupter?(self)
+        guard self.room === room else { return }
         action(room, nil)
+        guard self.room === room else { return }
         sender.isSelected = true
     }
     
@@ -252,7 +257,7 @@ public class SubOpsItem: NSObject, FastRoomOperationItem {
         if let selectedApplianceItem = selectedApplianceItem {
             let image = selectedApplianceItem.image
             let selectedImage = selectedApplianceItem.selectedImage
-            let btn = associatedView as! FastRoomPanelItemButton
+            guard let btn = associatedView as? FastRoomPanelItemButton else { return }
             btn.rawImage = image
             btn.rawSelectedImage = selectedImage
         }
@@ -263,7 +268,7 @@ public class SubOpsItem: NSObject, FastRoomOperationItem {
         deselectAllApplianceItems()
         if let selectedApplianceItem = selectedApplianceItem {
             selectedApplianceItem.button.isSelected = true
-            let btn = associatedView as! FastRoomPanelItemButton
+            guard let btn = associatedView as? FastRoomPanelItemButton else { return }
             btn.isSelected = true
         }
     }
@@ -304,7 +309,8 @@ public class SubOpsItem: NSObject, FastRoomOperationItem {
         })
     }
     
-    func setupSubPanelViewHierarchy() {
+    @discardableResult
+    func setupSubPanelViewHierarchy() -> Bool {
         func loopForFastboardView(from: UIView) -> FastRoomView? {
             var current: UIView? = from
             while current != nil {
@@ -317,19 +323,23 @@ public class SubOpsItem: NSObject, FastRoomOperationItem {
         }
         
         if subPanelView.superview == nil {
-            let container = loopForFastboardView(from: associatedView!)
-            if let whiteboardView = container!.whiteboardView {
-                container?.insertSubview(subPanelView, aboveSubview: whiteboardView)
+            guard let associatedView = associatedView,
+                  let container = loopForFastboardView(from: associatedView) else { return false }
+            if let whiteboardView = container.whiteboardView {
+                container.insertSubview(subPanelView, aboveSubview: whiteboardView)
             } else {
-                container?.addSubview(subPanelView)
+                container.addSubview(subPanelView)
             }
         }
+        return true
     }
     
     @objc func onClick(_ sender: UIButton) {
         guard let room = room else { return }
         interrupter?(self)
+        guard self.room === room else { return }
         selectedApplianceItem?.action(room, nil)
+        guard self.room === room else { return }
         
         // Update self UI
         if let _ = selectedApplianceItem {
@@ -341,7 +351,7 @@ public class SubOpsItem: NSObject, FastRoomOperationItem {
         (associatedView as? UIButton)?.isSelected = true
 
         if subPanelView.superview == nil {
-            setupSubPanelViewHierarchy()
+            guard setupSubPanelViewHierarchy() else { return }
             subPanelView.show()
         } else {
             if subPanelView.isHidden {
@@ -365,7 +375,9 @@ public class SubOpsItem: NSObject, FastRoomOperationItem {
     }
     
     func subItemExecuted(subItem: FastRoomOperationItem) {
+        guard let room = room else { return }
         interrupter?(subItem)
+        guard self.room === room else { return }
         // Update current button image on panel
         if let item = subItem as? ApplianceItem {
             selectedApplianceItem = item

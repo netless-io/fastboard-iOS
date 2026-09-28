@@ -8,12 +8,16 @@
 import UIKit
 
 let defaultBundle: Bundle = {
+    #if SWIFT_PACKAGE
+    return Bundle.module
+    #else
     if let path = Bundle(for: Fastboard.self).path(forResource: "Fastboard_Fastboard", ofType: "bundle") {
         return Bundle(path: path)!
     } else if let path = Bundle(for: Fastboard.self).path(forResource: "Icons", ofType: "bundle") {
         return Bundle(path: path)!
     }
     return Bundle.main
+    #endif
 }()
 
 var iconsBundle: Bundle = defaultBundle

@@ -13,6 +13,25 @@
 #import "WhiteConsts.h"
 #import "WhiteWebViewInjection.h"
 
+@implementation WhiteReloadBackgroundImageParams
+@end
+
+@implementation WhiteHasBackgroundImageParams
+@end
+
+@implementation WhiteReloadBackgroundImageResult
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary
+{
+    self = [super init];
+    if (self) {
+        _accepted = [dictionary[@"accepted"] boolValue];
+        _reloadedCount = [dictionary[@"reloadedCount"] integerValue];
+        _reason = [dictionary[@"reason"] isKindOfClass:NSString.class] ? dictionary[@"reason"] : nil;
+    }
+    return self;
+}
+@end
+
 @interface WhiteSDK()
 
 @property (nonatomic, strong, readwrite) WhiteSdkConfiguration *config;
@@ -32,7 +51,7 @@
 
 + (NSString *)version
 {
-    return @"2.16.129";
+    return @"2.16.145";
 }
 
 - (instancetype)initWithWhiteBoardView:(WhiteBoardView *)boardView config:(WhiteSdkConfiguration *)config commonCallbackDelegate:(nullable id<WhiteCommonCallbackDelegate>)callback audioMixerBridgeDelegate:(nullable id<WhiteAudioMixerBridgeDelegate>)mixer effectMixerBridgeDelegate:(nullable id<WhiteAudioEffectMixerBridgeDelegate>)effectMixer pcmDataDelegate:(nullable id<WhiteAudioPcmDataDelegate>)pcmDataDelegate {
@@ -168,6 +187,7 @@
         [WhiteWebViewInjection allowDisplayingKeyboardWithoutUserAction:TRUE];
     }
     if ([self.config.loggerOptions[@"printLevelMask"] isEqualToString:WhiteSDKLoggerOptionLevelDebug]) {
+        [self.bridge setDebugViewStateLoggingEnabled:YES];
         [self.bridge observeWKWebViewConsole];
     }
     [self.bridge setupWebSDKWithConfig:self.config completion:nil];
@@ -287,6 +307,126 @@
         self.requestLogHandler(YES, nil);
         [self cleanSlideLogResource];
     }
+}
+
+#pragma mark - LocalLog
+- (void)getLocalLogStateWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler
+{
+    [self callLocalLogMethod:@"sdk.getLocalLogState" completionHandler:completionHandler];
+}
+
+- (void)collectLocalLogsWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler
+{
+    [self callLocalLogMethod:@"sdk.collectLocalLogs" completionHandler:completionHandler];
+}
+
+- (void)flushLocalLogsWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler
+{
+    [self callLocalLogMethod:@"sdk.flushLocalLogs" completionHandler:completionHandler];
+}
+
+- (void)uploadLocalLogsWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler
+{
+    [self callLocalLogMethod:@"sdk.uploadLocalLogs" completionHandler:completionHandler];
+}
+
+- (void)reloadBackgroundImage:(WhiteReloadBackgroundImageParams *)params
+            completionHandler:(WhiteReloadBackgroundImageCompletionHandler)completionHandler
+{
+    [self.bridge callHandler:@"sdk.reloadBackgroundImage" arguments:@[params] completionHandler:^(id value) {
+        NSDictionary *dict = nil;
+        if ([value isKindOfClass:NSDictionary.class]) {
+            dict = value;
+        } else if ([value isKindOfClass:NSString.class]) {
+            NSData *data = [value dataUsingEncoding:NSUTF8StringEncoding];
+            id object = data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+            dict = [object isKindOfClass:NSDictionary.class] ? object : nil;
+        }
+        NSDictionary *errorInfo = dict[@"__error"];
+        if (!dict || [errorInfo isKindOfClass:NSDictionary.class]) {
+            NSString *message = errorInfo[@"message"] ?: @"Invalid reloadBackgroundImage response";
+            NSError *error = [NSError errorWithDomain:WhiteConstErrorDomain
+                                                  code:-400
+                                              userInfo:@{NSLocalizedDescriptionKey: message}];
+            if (completionHandler) completionHandler(nil, error);
+            return;
+        }
+        if (completionHandler) {
+            completionHandler([[WhiteReloadBackgroundImageResult alloc] initWithDictionary:dict], nil);
+        }
+    }];
+}
+
+- (void)hasBackgroundImage:(WhiteHasBackgroundImageParams *)params
+         completionHandler:(WhiteHasBackgroundImageCompletionHandler)completionHandler
+{
+    [self.bridge callHandler:@"sdk.hasBackgroundImage" arguments:@[params] completionHandler:^(id value) {
+        if ([value isKindOfClass:NSNumber.class]) {
+            if (completionHandler) completionHandler([value boolValue], nil);
+            return;
+        }
+
+        NSDictionary *dict = nil;
+        if ([value isKindOfClass:NSDictionary.class]) {
+            dict = value;
+        } else if ([value isKindOfClass:NSString.class]) {
+            NSData *data = [value dataUsingEncoding:NSUTF8StringEncoding];
+            id object = data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+            dict = [object isKindOfClass:NSDictionary.class] ? object : nil;
+        }
+        NSDictionary *errorInfo = [dict[@"__error"] isKindOfClass:NSDictionary.class]
+            ? dict[@"__error"]
+            : nil;
+        NSString *message = errorInfo[@"message"] ?: @"Invalid hasBackgroundImage response";
+        NSError *error = [NSError errorWithDomain:WhiteConstErrorDomain
+                                              code:-400
+                                          userInfo:@{NSLocalizedDescriptionKey: message}];
+        if (completionHandler) completionHandler(NO, error);
+    }];
+}
+
+- (void)callLocalLogMethod:(NSString *)method completionHandler:(WhiteLocalLogCompletionHandler)completionHandler
+{
+    [self.bridge callHandler:method arguments:nil completionHandler:^(id  _Nullable value) {
+        [self handleLocalLogBridgeValue:value completionHandler:completionHandler];
+    }];
+}
+
+- (void)handleLocalLogBridgeValue:(id)value completionHandler:(WhiteLocalLogCompletionHandler)completionHandler
+{
+    if (!completionHandler) {
+        return;
+    }
+    NSDictionary *dict = nil;
+    if ([value isKindOfClass:[NSDictionary class]]) {
+        dict = value;
+    } else if ([value isKindOfClass:[NSString class]]) {
+        NSData *data = [(NSString *)value dataUsingEncoding:NSUTF8StringEncoding];
+        id object = data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+        if ([object isKindOfClass:[NSDictionary class]]) {
+            dict = object;
+        }
+    }
+
+    if (!dict) {
+        NSDictionary *userInfo = @{NSLocalizedDescriptionKey: @"Invalid local log bridge response"};
+        completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-400 userInfo:userInfo]);
+        return;
+    }
+
+    NSDictionary *errorInfo = dict[@"__error"];
+    if ([errorInfo isKindOfClass:[NSDictionary class]]) {
+        NSString *message = errorInfo[@"message"] ?: @"Local log bridge error";
+        NSString *jsStack = errorInfo[@"jsStack"] ?: errorInfo[@"stack"] ?: @"";
+        NSDictionary *userInfo = @{
+            NSLocalizedDescriptionKey: message,
+            NSDebugDescriptionErrorKey: jsStack
+        };
+        completionHandler(nil, [NSError errorWithDomain:WhiteConstErrorDomain code:-400 userInfo:userInfo]);
+        return;
+    }
+
+    completionHandler(dict, nil);
 }
 
 - (void)setParameters:(NSDictionary *)parameters

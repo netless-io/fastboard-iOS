@@ -14,6 +14,9 @@ public enum FastRoomErrorType: Int {
     case setupSDK = 0
     case joinRoom = 1000
     case disconnected = 2000
+    case operationCancelled = 2001
+    case notReady = 2002
+    case busy = 2003
 }
 
 @objc
@@ -38,6 +41,12 @@ public class FastRoomError: NSError {
             return .localizedStringFrom(key: "disconnectedError")
         case .joinRoom:
             return .localizedStringFrom(key: "joinRoomError")
+        case .operationCancelled:
+            return "The room operation was cancelled."
+        case .notReady:
+            return "The room is not ready."
+        case .busy:
+            return "Wait for the current room operation to finish before starting another one."
         }
     }
     

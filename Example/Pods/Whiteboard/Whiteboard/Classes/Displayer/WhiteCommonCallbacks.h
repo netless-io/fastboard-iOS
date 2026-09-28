@@ -7,8 +7,29 @@
 
 #import <Foundation/Foundation.h>
 #import "WhiteSlideDelegate.h"
+@protocol WhiteRoomCallbackDelegate;
 
 NS_ASSUME_NONNULL_BEGIN
+
+@interface WhiteBackgroundImageLoadEvent : NSObject
+@property (nonatomic, copy, readonly) NSString *name;
+@property (nonatomic, copy, readonly) NSString *state;
+@property (nonatomic, copy, readonly) NSString *source;
+@property (nonatomic, copy, readonly) NSString *resourceId;
+@property (nonatomic, copy, readonly) NSString *resourceUrl;
+@property (nonatomic, copy, readonly) NSString *viewId;
+@property (nonatomic, copy, readonly) NSString *scenePath;
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary;
+@end
+
+/** Appliance 插件初始化进度事件。 */
+@interface WhiteApplianceInitLoadingChangeEvent : NSObject
+@property (nonatomic, copy, readonly) NSString *name;
+@property (nonatomic, assign, readonly) BOOL loading;
+@property (nonatomic, copy, readonly) NSString *phase;
+@property (nonatomic, copy, readonly) NSString *status;
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary;
+@end
 
 /** 白板通用回调。 */
 @protocol WhiteCommonCallbackDelegate <NSObject>
@@ -76,6 +97,12 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)customMessage:(NSDictionary *)dict;
 
+/** 可见背景图片加载状态回调。 */
+- (void)onBackgroundImageLoad:(WhiteBackgroundImageLoadEvent *)event;
+
+/** Appliance 插件初始化进度回调。 */
+- (void)onApplianceInitLoadingChange:(WhiteApplianceInitLoadingChangeEvent *)event;
+
 /**
  * @param dict 
  * 目前有两种日志:
@@ -83,6 +110,13 @@ NS_ASSUME_NONNULL_BEGIN
  * 2. WebView 的 Console 日志， {[WhiteWKConsole]: string}，该日志只有在设置 `loggerOptions.printLevelMask` 为 `WhiteSDKLoggerOptionLevelDebug` 时才会打印
  */
 - (void)logger:(NSDictionary *)dict;
+
+/**
+ WebView 内本地日志状态变化回调。
+
+ @param state 本地日志运行状态。
+ */
+- (void)localLogStateChange:(NSDictionary *)state;
 
 /**
  发生了内存不足问题，SDK 即将开始恢复白板
@@ -114,8 +148,10 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, weak) id<WhiteCommonCallbackDelegate> delegate;
 @property (nonatomic, weak) id<WhiteSlideDelegate> slideDelegate;
+@property (nonatomic, weak) id<WhiteRoomCallbackDelegate> roomDelegate;
 
 - (NSString *)logger:(NSDictionary *)log;
+- (NSString *)unifiedPageStateChange:(NSDictionary *)info;
 
 @end
 

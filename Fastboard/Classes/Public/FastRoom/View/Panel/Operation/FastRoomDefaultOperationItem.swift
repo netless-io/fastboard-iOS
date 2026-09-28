@@ -113,8 +113,26 @@ public class FastRoomDefaultOperationItem: NSObject {
         } else {
             imageName += appliance.rawValue
         }
+        let fallbackName: String
+        switch appliance {
+        case .AppliancePencilEraser:
+            fallbackName = "whiteboard_eraser"
+        case .ApplianceLaserPen:
+            fallbackName = "whiteboard_pencil"
+        case .ApplianceHand:
+            fallbackName = "whiteboard_selector"
+        case .ApplianceLaserPointer:
+            fallbackName = "whiteboard_clicker"
+        default:
+            fallbackName = "whiteboard_selector"
+        }
+        let image = UIImage.currentBundle(named: imageName)
+            ?? UIImage.currentBundle(named: fallbackName)
+            ?? UIImage()
+        let selectedImage = UIImage.currentBundle(named: imageName + "-selected")
+            ?? UIImage.currentBundle(named: fallbackName + "-selected")
         let identifier = identifierFor(appliance: appliance, shape: shape)
-        return ApplianceItem(image: UIImage.currentBundle(named: imageName)!, selectedImage: UIImage.currentBundle(named: imageName + "-selected"), action: { room, _ in
+        return ApplianceItem(image: image, selectedImage: selectedImage, action: { room, _ in
             let memberState = WhiteMemberState()
             memberState.currentApplianceName = appliance
             memberState.shapeType = shape

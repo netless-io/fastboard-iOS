@@ -152,9 +152,26 @@ public class FastRoomPanel: NSObject {
     }
     
     @objc
+    public func tearDown() {
+        func unbind(_ item: FastRoomOperationItem) {
+            item.room = nil
+            if let sub = item as? SubOpsItem {
+                sub.subPanelView.hide()
+                sub.subPanelView.removeFromSuperview()
+                sub.subPanelView.exceptView = nil
+                sub.subOps.forEach(unbind)
+            }
+        }
+        items.forEach(unbind)
+        view?.removeFromSuperview()
+        view = nil
+    }
+
+    @objc
     public func setup(room: WhiteRoom,
                direction: NSLayoutConstraint.Axis = .vertical,
                mask: CACornerMask = [.layerMaxXMinYCorner, .layerMaxXMaxYCorner, .layerMinXMinYCorner, .layerMinXMaxYCorner]) -> FastRoomControlBar {
+        tearDown()
         let views = items.map { item -> UIView in
             item.room = room
             return item.buildView { [weak self] i in

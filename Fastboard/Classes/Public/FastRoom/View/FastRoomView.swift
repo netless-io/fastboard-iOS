@@ -23,11 +23,11 @@ public class FastRoomView: UIView, FastPanelControl {
     /// Is whiteboard only drawable with pencil
     var isPencilDrawOnly: Bool = false {
         didSet {
-            pencilHandler?.drawOnlyPencil = isPencilDrawOnly
+            pencilRoom?.setDrawOnlyApplePencil(isPencilDrawOnly)
         }
     }
     
-    var pencilHandler: FastboardPencilDrawHandler?
+    weak var pencilRoom: WhiteRoom?
     
     @objc
     public var overlay: FastRoomOverlay?

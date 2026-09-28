@@ -22,7 +22,9 @@
 #import "WhiteSDK+Room.h"
 #import "WhiteAppParam.h"
 #import "WhiteWindowDocsEventOptions.h"
+#import "WhiteUnifiedPageState.h"
 #import "WhiteAppSyncAttributes.h"
+#import "WhiteSlidePageState.h"
 
 @class WhiteBoardView;
 
@@ -265,6 +267,16 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setTimeDelay:(NSTimeInterval)delay;
 @property (nonatomic, assign, readonly) NSTimeInterval delay;
 
+/**
+ 设置远端白板消息的同步策略。
+
+ 默认情况下，SDK 会以较平滑的速度处理同步消息。设置为 `YES` 后，SDK 会在收到消息时立即处理，
+ 以提高同步实时性。
+
+ @param useSyncMode 是否立即处理收到的同步消息。
+ */
+- (void)setSyncMode:(BOOL)useSyncMode;
+
 @end
 
 
@@ -294,6 +306,15 @@ NS_ASSUME_NONNULL_BEGIN
  @param attributes 需要设置的attributes
  */
 - (void)setWindowManagerWithAttributes:(NSDictionary *)attributes;
+
+/**
+ 设置多窗口整体展示状态。
+
+ 状态变更结果通过 `fireRoomStateChanged:` 中的 `windowBoxState` 回调。
+
+ @param state normal / minimized / maximized
+ */
+- (void)setWindowBoxState:(WhiteWindowBoxState)state;
 
 /**
  获取房间当前场景组下的场景状态。 
@@ -637,9 +658,13 @@ NS_ASSUME_NONNULL_BEGIN
  * 添加窗口
  * @param appParams app 类型以及配置内容
  *
+ * completionHandler 会在 Box 创建及本次焦点请求处理后调用。请求在 pending 中被取代时可返回 appId；setup 失败或超时不单独决定返回值。创建失败或应提交的焦点未提交时返回 nil。
  * @warning 多次插入同一个 ppt 时，插入会失败，返回的 appId 为 nil 。
  */
-- (void)addApp:(WhiteAppParam *)appParams completionHandler:(void (^)(NSString *appId))completionHandler;
+- (void)addApp:(WhiteAppParam *)appParams completionHandler:(void (^)(NSString * _Nullable appId))completionHandler;
+
+/** 恢复 MainView 的 originSize 与原始相机状态。未配置 originSize 时不执行操作。 */
+- (void)fitOriginSizeAndCamera;
 
 /**
  * 关闭窗口
@@ -656,6 +681,15 @@ NS_ASSUME_NONNULL_BEGIN
  * @param appId 添加app时返回的id
  */
 - (void)focusApp:(NSString *)appId;
+
+/**
+ * 切换聚焦窗口，并在焦点真正提交后返回结果。
+ * Lazy 模式会等待目标 App setup 和 focus 提交；非 Lazy 模式保持原同步切换行为并立即返回 YES。
+ *
+ * @param appId 添加 app 时返回的 id
+ * @param completionHandler YES 表示房间 focus 与本地 Box 焦点、zIndex 已提交；NO 表示请求被取代或状态未提交。setup 失败或超时仅记录日志，不决定返回值
+ */
+- (void)focusApp:(NSString *)appId completionHandler:(void (^ _Nullable)(BOOL committed))completionHandler;
 
 /** 查询所有 App 信息
  *  该方法仅在多窗口下有效
@@ -676,11 +710,23 @@ NS_ASSUME_NONNULL_BEGIN
  *
  * @param docsEvent 事件类型。
  * @param options 可选事件参数。
- * @params completionHandler 完成回调。
+ * @params completionHandler 返回命令是否接受；拒绝时包含稳定 reason 和可读 message。
  *
  * @warning 该方法只有在文档视图加载完毕时才能调用。不支持多次连续调用，只有当当前的转场动画完毕之后才能进行下一次调用。
  */
-- (void)dispatchDocsEvent:(WhiteWindowDocsEventKey)docsEvent options:( WhiteWindowDocsEventOptions * _Nullable )options completionHandler:(void (^)(bool success))completionHandler;
+- (void)dispatchDocsEvent:(WhiteWindowDocsEventKey)docsEvent
+                  options:(WhiteWindowDocsEventOptions * _Nullable)options
+        completionHandler:(void (^)(WhiteDispatchDocsEventResult *result))completionHandler;
+
+/** 查询当前聚焦 SlideApp 的页面状态。页码从 1 开始。 */
+- (void)querySlidePageStateWithCompletionHandler:(void (^)(WhiteSlidePageState * _Nullable pageState, NSError * _Nullable error))completionHandler;
+
+/** 查询指定 SlideApp 的页面状态。页码从 1 开始。 */
+- (void)querySlidePageState:(NSString * _Nullable)appId completionHandler:(void (^)(WhiteSlidePageState * _Nullable pageState, NSError * _Nullable error))completionHandler;
+
+/** 查询当前可观察的统一页面状态。 */
+- (void)getPageState:(WhiteWindowPageStateOptions * _Nullable)options
+   completionHandler:(void (^)(WhiteUnifiedPageState * _Nullable pageState, NSError * _Nullable error))completionHandler;
 
 @end
 

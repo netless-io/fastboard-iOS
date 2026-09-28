@@ -58,7 +58,8 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
         }
         func active(item: FastRoomOperationItem, withSubPanel: Bool) {
             func performSub(_ sub: SubOpsItem) {
-                sub.onClick(sub.associatedView as! UIButton)
+                guard let button = sub.associatedView as? UIButton else { return }
+                sub.onClick(button)
                 if !withSubPanel {
                     // Do not show panel
                     sub.subPanelView.hide()
@@ -121,7 +122,7 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
         case .showColorPalette:
             func performShowColorPalette(on sub: SubOpsItem) {
                 if sub.subPanelView.superview == nil {
-                    sub.setupSubPanelViewHierarchy()
+                    guard sub.setupSubPanelViewHierarchy() else { return }
                     sub.subPanelView.show()
                 } else {
                     if sub.subPanelView.isHidden {
@@ -157,6 +158,8 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     public static var customOperationPanel: (()->FastRoomPanel)?
     
     @objc
+    /// For multiple rooms, use customOperationPanel to create fresh custom item objects.
+    /// Built-in ApplianceItem entries are copied as templates; other item types are not cloned.
     public static var shapeItems: [FastRoomOperationItem] = [
         FastRoomDefaultOperationItem.selectableApplianceItem(.ApplianceRectangle),
         FastRoomDefaultOperationItem.selectableApplianceItem(.ApplianceEllipse),
@@ -178,10 +181,22 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     
     public func invalidAllLayout() {
         allConstraints.forEach { $0.isActive = false }
+        allConstraints.removeAll()
         operationLeftConstraint = nil
         operationRightConstraint = nil
     }
     
+    private var panelsHidden = false
+
+    public func tearDown() {
+        invalidAllLayout()
+        totalPanels.forEach { $0.tearDown() }
+        showReconnectingView(false)
+        currentAppliance = nil
+        previousAppliance = nil
+        exchangeForEraser = nil
+    }
+
     open func update(boxState: WhiteWindowBoxState?) {
         let views = [undoRedoPanel.view, scenePanel.view]
         let hide = boxState == .max
@@ -195,6 +210,7 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     var operationRightConstraint: NSLayoutConstraint?
     
     public func setupWith(room: WhiteRoom, fastboardView: FastRoomView, direction: OperationBarDirection) {
+        tearDown()
         let operationView = operationPanel.setup(room: room)
         let deleteView = deleteSelectionPanel.setup(room: room)
         let undoRedoView = undoRedoPanel.setup(room: room,
@@ -239,6 +255,7 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
         allConstraints.append(contentsOf: generatedConstraints)
         
         updateControlBarLayout(direction: direction)
+        setAllPanel(hide: panelsHidden)
     }
     
     open func updateControlBarLayout(direction: OperationBarDirection) {
@@ -306,7 +323,9 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     }
     
     public func setAllPanel(hide: Bool) {
+        panelsHidden = hide
         totalPanels.forEach { $0.view?.isHidden = hide }
+        if hide { dismissAllSubPanels() }
         if !hide {
             if let displayStyle = displayStyle {
                 updateDisplayStyle(displayStyle)
@@ -372,6 +391,10 @@ open class RegularFastRoomOverlay: NSObject, FastRoomOverlay, FastPanelDelegate 
     }
     
     func updateDisplayStyle(_ style: DisplayStyle) {
+        guard !panelsHidden else {
+            totalPanels.forEach { $0.view?.isHidden = true }
+            return
+        }
         switch style {
         case .all:
             deleteSelectionPanel.view?.isHidden = false
@@ -427,7 +450,16 @@ extension RegularFastRoomOverlay {
     }
     
     public static var defaultOperationPanelItems: [FastRoomOperationItem] {
-        var shapeOps: [FastRoomOperationItem] = RegularFastRoomOverlay.shapeItems
+        // Static shape items are templates: each overlay owns its room and buttons.
+        var shapeOps: [FastRoomOperationItem] = RegularFastRoomOverlay.shapeItems.map { item in
+            guard let appliance = item as? ApplianceItem else { return item }
+            let copy = ApplianceItem(image: appliance.image,
+                                     selectedImage: appliance.selectedImage,
+                                     action: appliance.action,
+                                     identifier: appliance.identifier)
+            copy.button.isEnabled = appliance.button.isEnabled
+            return copy
+        }
         shapeOps.append(FastRoomDefaultOperationItem.strokeWidthItem())
         shapeOps.append(contentsOf: FastRoomDefaultOperationItem.defaultColorItems())
         let shapes = SubOpsItem(subOps: shapeOps)

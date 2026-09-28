@@ -1,5 +1,12 @@
 # ChangeLog
 
+## [1.4.6] - 2026-09-28
+- 更新 `Whiteboard` 依赖到正式版 2.16.145，对齐 CocoaPods 与 Swift Package Manager。
+- 新增 Presentation 静态课件、App 聚焦及结构化文档分页 API；原静态文档 API 继续使用 DocsViewer。
+- 修复入房取消、重复入房、晚到回调、Pencil 生命周期、工具栏释放和多房间形状工具共享问题。
+- 使用公开 SDK API 管理 Pencil，补齐 SPM 图标资源加载。
+- 迁移提示：最低支持 iOS 12；媒体与课件插入回调的 App ID 为 `String?`，需处理创建失败或取消时的 nil；UI 与房间操作须在主线程调用。
+
 ## [1.4.5] - 2026-03-24
 - 修复 `FastProxy` 代理对象被提前释放的时候，可能引发的 crash
 ## [1.4.4] - 2026-01-08

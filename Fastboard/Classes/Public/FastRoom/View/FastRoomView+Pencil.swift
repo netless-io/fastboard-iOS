@@ -11,17 +11,7 @@ import Whiteboard
 extension FastRoomView {
     /// Call this after webView setup
     func prepareForPencil() {
-        if let webTouchGesture = whiteboardView.scrollView.subviews
-            .first(where: {
-                $0.classForCoder.description() == "WKContentView"
-            })?.gestureRecognizers?
-            .first(where: {
-                $0.classForCoder.description() == "UIWebTouchEventsGestureRecognizer" || $0.classForCoder.description() == "WKTouchEventsGestureRecognizer"
-            }) {
-            
-            pencilHandler = FastboardPencilDrawHandler(room: whiteboardView.room, drawOnlyPencil: isPencilDrawOnly)
-            pencilHandler?.originalDelegate = webTouchGesture.delegate
-            webTouchGesture.delegate = pencilHandler
-        }
+        pencilRoom = whiteboardView.room
+        pencilRoom?.setDrawOnlyApplePencil(isPencilDrawOnly)
     }
 }

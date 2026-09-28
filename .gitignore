@@ -1,5 +1,6 @@
 # macOS
 .DS_Store
+Example/FastboardConfig.local.xcconfig
 
 # Xcode
 build/

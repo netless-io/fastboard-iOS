@@ -42,6 +42,11 @@
 @property (nonatomic, copy) NSString* customResourceUrl;
 @property (nonatomic, strong) WhiteboardLocalFileResourceLoader *resourceLoader;
 @property (nonatomic, assign) BOOL enableHttpsScheme;
+@property (nonatomic, assign) BOOL debugViewStateLoggingEnabled;
+@property (nonatomic, copy) NSString *lastDebugViewStateSignature;
+@property (nonatomic, strong) NSDate *lastDebugViewStateLogTime;
+@property (nonatomic, strong) dispatch_source_t debugViewStateMonitorTimer;
+@property (nonatomic, copy) NSString *lastDebugVisibilitySignature;
 
 - (void)loadInitialResource;
 - (instancetype)initWithFrame:(CGRect)frame
@@ -52,6 +57,12 @@
 @end
 
 @implementation WhiteBoardView
+
+static const NSTimeInterval WhiteBoardViewDebugLogMinInterval = 1.5;
+static const NSUInteger WhiteBoardViewDebugLogMaxTrackedSubviews = 8;
+static const NSUInteger WhiteBoardViewDebugLogMaxSuperviewLevels = 4;
+static const NSTimeInterval WhiteBoardViewDebugLogMonitorInterval = 4.0;
+static const NSUInteger WhiteBoardViewDebugLogMaxLength = 2048;
 
 - (instancetype)init {
     self = [self initWithEnableHttpsScheme:NO];
@@ -135,6 +146,12 @@
     return self;
 }
 
+- (void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    [self white_stopDebugViewStateMonitor];
+}
+
 - (NSURL *)resourceURL {
     if (self.customResourceUrl) {
         return [NSURL URLWithString:self.customResourceUrl];
@@ -143,6 +160,7 @@
 }
 
 - (void)reloadFromCrash:(void (^)(void))completionHandler {
+    [self logDebugViewStateWithReason:@"reloadFromCrash.begin" force:YES];
     [self loadInitialResource];
     [self.recorder resumeCommandsFromBridgeView:self completionHandler:completionHandler];
 }
@@ -175,12 +193,29 @@
     [self autoRefresh];
 }
 
+- (void)setHidden:(BOOL)hidden
+{
+    [super setHidden:hidden];
+    [self logDebugViewStateWithReason:hidden ? @"setHidden:YES" : @"setHidden:NO" force:YES];
+}
+
 - (void)layoutSubviews {
     // workaround：WKWebView 空项目，不需要这么操作，只需要 opaque 设置后即可，不知道为何在当前项目，会有一个白色的 OverlayView 一瞬间出现在最前面。
     if (self.backgroundColor && self.subviews.count > 0) {
         self.subviews.lastObject.backgroundColor = self.backgroundColor;
     }
     [super layoutSubviews];
+    [self logDebugViewStateWithReason:@"layoutSubviews" force:NO];
+}
+
+- (void)didMoveToSuperview {
+    [super didMoveToSuperview];
+    [self logDebugViewStateWithReason:@"didMoveToSuperview" force:YES];
+}
+
+- (void)didMoveToWindow {
+    [super didMoveToWindow];
+    [self logDebugViewStateWithReason:@"didMoveToWindow" force:YES];
 }
 
 - (void)autoRefresh
@@ -255,6 +290,203 @@ window.addEventListener('error', function(e) {\
     [self.configuration.userContentController addScriptMessageHandler:handler name:@"_netless_web_console_log_"];
 }
 
+- (void)setDebugViewStateLoggingEnabled:(BOOL)enabled {
+    _debugViewStateLoggingEnabled = enabled;
+    [self white_updateDebugViewStateMonitor];
+    if (enabled) {
+        self.lastDebugViewStateSignature = nil;
+        self.lastDebugViewStateLogTime = nil;
+        self.lastDebugVisibilitySignature = nil;
+        [self logDebugViewStateWithReason:@"debugLoggingEnabled" force:YES];
+    }
+}
+
+- (void)logDebugViewStateWithReason:(NSString *)reason force:(BOOL)force {
+    if (!self.debugViewStateLoggingEnabled) {
+        return;
+    }
+
+    UIView *superview = self.superview;
+    NSString *frameString = NSStringFromCGRect(self.frame);
+    NSString *boundsString = NSStringFromCGRect(self.bounds);
+    NSString *superviewBoundsString = superview ? NSStringFromCGRect(superview.bounds) : @"nil";
+    NSString *superviewClassName = superview ? NSStringFromClass(superview.class) : @"nil";
+    NSString *superviewAlphaSignature = superview ? [NSString stringWithFormat:@"%.3f", superview.alpha] : @"nil";
+    NSString *superviewHiddenSignature = superview ? (superview.isHidden ? @"1" : @"0") : @"nil";
+    NSString *superviewHierarchySignature = [self white_debugSuperviewSignature:superview];
+    NSString *signature = [NSString stringWithFormat:@"%@|%.3f|%@|%@|%@|%@|%@|%@",
+                           frameString,
+                           self.alpha,
+                           self.isHidden ? @"1" : @"0",
+                           self.window ? @"1" : @"0",
+                           superviewClassName,
+                           superviewBoundsString,
+                           superviewAlphaSignature,
+                           superviewHiddenSignature,
+                           superviewHierarchySignature];
+
+    NSDate *now = [NSDate date];
+    if (!force) {
+        if ([signature isEqualToString:self.lastDebugViewStateSignature]) {
+            return;
+        }
+        if (self.lastDebugViewStateLogTime && [now timeIntervalSinceDate:self.lastDebugViewStateLogTime] < WhiteBoardViewDebugLogMinInterval) {
+            return;
+        }
+    }
+
+    self.lastDebugViewStateSignature = signature;
+    self.lastDebugViewStateLogTime = now;
+
+    NSString *payload = [NSString stringWithFormat:@"VIEW_STATE: reason=%@, frame=%@, bounds=%@, alpha=%.3f, hidden=%@, opaque=%@, backgroundColor=%@, windowAttached=%@, superviewClass=%@, superviewBounds=%@, superviewAlpha=%@, superviewHidden=%@, superviewHierarchy=%@",
+                         reason ?: @"unknown",
+                         frameString,
+                         boundsString,
+                         self.alpha,
+                         self.isHidden ? @"YES" : @"NO",
+                         self.opaque ? @"YES" : @"NO",
+                         self.backgroundColor.description ?: @"nil",
+                         self.window ? @"YES" : @"NO",
+                         superviewClassName,
+                         superviewBoundsString,
+                         superview ? [NSString stringWithFormat:@"%.3f", superview.alpha] : @"nil",
+                         superview ? (superview.isHidden ? @"YES" : @"NO") : @"nil",
+                         [self white_debugSuperviewSummary:superview]];
+    payload = [self white_truncatedDebugLogString:payload];
+    [self.commonCallbacks logger:@{
+        @"[WhiteWKConsole]": payload
+    }];
+}
+
+- (NSString *)white_truncatedDebugLogString:(NSString *)logString {
+    if (!logString || logString.length <= WhiteBoardViewDebugLogMaxLength) {
+        return logString ?: @"";
+    }
+
+    static NSString *suffix = @" ...(truncated)";
+    NSUInteger maxContentLength = WhiteBoardViewDebugLogMaxLength > suffix.length ? (WhiteBoardViewDebugLogMaxLength - suffix.length) : 0;
+    if (maxContentLength == 0) {
+        return [suffix substringToIndex:MIN(suffix.length, WhiteBoardViewDebugLogMaxLength)];
+    }
+    return [[logString substringToIndex:maxContentLength] stringByAppendingString:suffix];
+}
+
+- (NSString *)white_debugSuperviewSummary:(UIView *)superview {
+    if (!superview) {
+        return @"level0:nil";
+    }
+
+    NSMutableArray<NSString *> *levels = [NSMutableArray array];
+    UIView *currentSuperview = superview;
+    NSUInteger level = 1;
+    while (currentSuperview && level <= WhiteBoardViewDebugLogMaxSuperviewLevels) {
+        NSString *className = NSStringFromClass(currentSuperview.class) ?: @"nil";
+        NSString *boundsString = NSStringFromCGRect(currentSuperview.bounds);
+        [levels addObject:[NSString stringWithFormat:@"level%lu:%@ bounds=%@ alpha=%.3f hidden=%@",
+                           (unsigned long)level,
+                           className,
+                           boundsString,
+                           currentSuperview.alpha,
+                           currentSuperview.isHidden ? @"YES" : @"NO"]];
+        currentSuperview = currentSuperview.superview;
+        level += 1;
+    }
+
+    if (levels.count == 0) {
+        return @"level0:nil";
+    }
+    if (currentSuperview) {
+        [levels addObject:@"... more superviews"];
+    }
+    return [levels componentsJoinedByString:@" || "];
+}
+
+- (NSString *)white_debugSuperviewSignature:(UIView *)superview {
+    if (!superview) {
+        return @"level0:nil";
+    }
+
+    NSMutableArray<NSString *> *levels = [NSMutableArray array];
+    UIView *currentSuperview = superview;
+    NSUInteger level = 1;
+    while (currentSuperview && level <= WhiteBoardViewDebugLogMaxSuperviewLevels) {
+        [levels addObject:[NSString stringWithFormat:@"level%lu:%@:%@:%@:%@",
+                           (unsigned long)level,
+                           NSStringFromClass(currentSuperview.class) ?: @"nil",
+                           currentSuperview.isHidden ? @"1" : @"0",
+                           [NSString stringWithFormat:@"%.3f", currentSuperview.alpha],
+                           NSStringFromCGRect(currentSuperview.bounds)]];
+        currentSuperview = currentSuperview.superview;
+        level += 1;
+    }
+    if (currentSuperview) {
+        [levels addObject:@"more"];
+    }
+    return [levels componentsJoinedByString:@"|"];
+}
+
+- (void)white_updateDebugViewStateMonitor {
+    if (!self.debugViewStateLoggingEnabled) {
+        [self white_stopDebugViewStateMonitor];
+        return;
+    }
+
+    if (self.debugViewStateMonitorTimer) {
+        return;
+    }
+
+    dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+    if (!timer) {
+        return;
+    }
+    dispatch_source_set_timer(timer,
+                              dispatch_time(DISPATCH_TIME_NOW, (int64_t)(WhiteBoardViewDebugLogMonitorInterval * NSEC_PER_SEC)),
+                              (uint64_t)(WhiteBoardViewDebugLogMonitorInterval * NSEC_PER_SEC),
+                              (uint64_t)(0.1 * NSEC_PER_SEC));
+    __weak typeof(self) weakSelf = self;
+    dispatch_source_set_event_handler(timer, ^{
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf || !strongSelf.debugViewStateLoggingEnabled) {
+            return;
+        }
+        [strongSelf white_checkVisibilityChange];
+    });
+    dispatch_resume(timer);
+    self.debugViewStateMonitorTimer = timer;
+}
+
+- (void)white_stopDebugViewStateMonitor {
+    if (self.debugViewStateMonitorTimer) {
+        dispatch_source_cancel(self.debugViewStateMonitorTimer);
+        self.debugViewStateMonitorTimer = nil;
+    }
+}
+
+- (NSString *)white_visibilitySignature {
+    NSMutableString *sig = [NSMutableString stringWithFormat:@"%@|%.3f",
+                            self.isHidden ? @"H" : @"V",
+                            self.alpha];
+    UIView *ancestor = self.superview;
+    NSUInteger level = 0;
+    while (ancestor && level < WhiteBoardViewDebugLogMaxSuperviewLevels) {
+        [sig appendFormat:@"|%@:%.3f",
+         ancestor.isHidden ? @"H" : @"V",
+         ancestor.alpha];
+        ancestor = ancestor.superview;
+        level += 1;
+    }
+    return [sig copy];
+}
+
+- (void)white_checkVisibilityChange {
+    NSString *currentSig = [self white_visibilitySignature];
+    if ([currentSig isEqualToString:self.lastDebugVisibilitySignature]) {
+        return;
+    }
+    self.lastDebugVisibilitySignature = currentSig;
+    [self logDebugViewStateWithReason:@"visibilityChanged" force:YES];
+}
+
 #pragma mark - Override
 -(void)callHandler:(NSString *)methodName arguments:(NSArray *)args completionHandler:(void (^)(id  _Nullable value))completionHandler
 {
@@ -292,6 +524,13 @@ window.addEventListener('error', function(e) {\
 - (void)setBackgroundColor:(UIColor *)backgroundColor
 {
     [super setBackgroundColor:backgroundColor];
+    if (self.debugViewStateLoggingEnabled) {
+        NSString *payload = [NSString stringWithFormat:@"VIEW_STATE: reason=setBackgroundColor, backgroundColor=%@",
+                             self.backgroundColor.description ?: @"nil"];
+        [self.commonCallbacks logger:@{
+            @"[WhiteWKConsole]": payload
+        }];
+    }
     
     if (self.room || self.player) {
         CGFloat r;
@@ -319,6 +558,7 @@ window.addEventListener('error', function(e) {\
 
 -(void)loadInitialResource
 {
+    [self logDebugViewStateWithReason:@"loadInitialResource" force:YES];
     NSURL *url = [self resourceURL];
     if (self.enableHttpsScheme && self.resourceLoader) {
         NSString *bundleId = [NSBundle mainBundle].bundleIdentifier ?: @"localhost";
@@ -334,6 +574,9 @@ window.addEventListener('error', function(e) {\
 //#pragma mark - Private Methods
 - (NSBundle *)whiteSDKBundle
 {
+#if SWIFT_PACKAGE
+    return SWIFTPM_MODULE_BUNDLE;
+#else
     // 1. 脱离 Cocoapods 时，打包成同名 bundle 就可以保证读取一致性
     // 2. 使用字符串，是为了保证使用子类时，self calss 的路径不会变化
     NSBundle *podBundle = [NSBundle bundleWithPath:[[NSBundle bundleForClass:NSClassFromString(@"WhiteBoardView")] pathForResource:@"Whiteboard" ofType:@"bundle"]];
@@ -343,6 +586,7 @@ window.addEventListener('error', function(e) {\
         // SPM bundle
         return [NSBundle bundleWithPath:[[NSBundle mainBundle] pathForResource:@"Whiteboard_Whiteboard" ofType:@"bundle"]];
     }
+#endif
 }
 
 @end

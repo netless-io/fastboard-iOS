@@ -6,8 +6,39 @@
 //
 
 #import "WhiteCommonCallbacks.h"
+
+@implementation WhiteBackgroundImageLoadEvent
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary {
+    self = [super init];
+    if (self) {
+        _name = [dictionary[@"name"] isKindOfClass:NSString.class] ? dictionary[@"name"] : @"";
+        _state = [dictionary[@"state"] isKindOfClass:NSString.class] ? dictionary[@"state"] : @"";
+        _source = [dictionary[@"source"] isKindOfClass:NSString.class] ? dictionary[@"source"] : @"";
+        _resourceId = [dictionary[@"resourceId"] isKindOfClass:NSString.class] ? dictionary[@"resourceId"] : @"";
+        _resourceUrl = [dictionary[@"resourceUrl"] isKindOfClass:NSString.class] ? dictionary[@"resourceUrl"] : @"";
+        _viewId = [dictionary[@"viewId"] isKindOfClass:NSString.class] ? dictionary[@"viewId"] : @"";
+        _scenePath = [dictionary[@"scenePath"] isKindOfClass:NSString.class] ? dictionary[@"scenePath"] : @"";
+    }
+    return self;
+}
+@end
+
+@implementation WhiteApplianceInitLoadingChangeEvent
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary {
+    self = [super init];
+    if (self) {
+        _name = [dictionary[@"name"] isKindOfClass:NSString.class] ? dictionary[@"name"] : @"";
+        _loading = [dictionary[@"loading"] boolValue];
+        _phase = [dictionary[@"phase"] isKindOfClass:NSString.class] ? dictionary[@"phase"] : @"";
+        _status = [dictionary[@"status"] isKindOfClass:NSString.class] ? dictionary[@"status"] : @"";
+    }
+    return self;
+}
+@end
 #import "WhiteConsts.h"
 #import "WhiteObject.h"
+#import "WhiteRoomCallbacks.h"
+#import "WhiteUnifiedPageState.h"
 #if __has_include(<NTLBridge/NTLDWKWebView.h>)
 #import <NTLBridge/NTLDWKWebView.h>
 #else
@@ -16,12 +47,29 @@
 
 @implementation WhiteCommonCallbacks
 
+- (NSString *)unifiedPageStateChange:(NSDictionary *)info
+{
+    if ([self.roomDelegate respondsToSelector:@selector(onUnifiedPageStateChange:)]) {
+        WhiteUnifiedPageStateChange *state = [WhiteUnifiedPageStateChange _white_yy_modelWithJSON:info];
+        [self.roomDelegate onUnifiedPageStateChange:state];
+    }
+    return @"";
+}
+
 - (NSString *)logger:(NSDictionary *)log
 {
     if ([self.delegate respondsToSelector:@selector(logger:)]) {
         [self.delegate logger:log];
     } else {
         NSLog(@"[White]: %@", log);
+    }
+    return @"";
+}
+
+- (NSString *)localLogStateChange:(NSDictionary *)state
+{
+    if ([self.delegate respondsToSelector:@selector(localLogStateChange:)]) {
+        [self.delegate localLogStateChange:state];
     }
     return @"";
 }
@@ -57,6 +105,33 @@
 {
     if ([self.slideDelegate respondsToSelector:@selector(slideOpenUrl:)]) {
         [self.slideDelegate slideOpenUrl:url];
+    }
+    return @"";
+}
+
+- (NSString *)slideResourceMaxRetries:(NSDictionary *)info
+{
+    if ([self.slideDelegate respondsToSelector:@selector(onSlideResourceMaxRetries:error:)]) {
+        NSString *url = info[@"url"] ?: @"";
+        NSString *message = info[@"message"] ?: @"";
+        NSString *jsStack = info[@"jsStack"] ?: @"";
+        NSDictionary *userInfo = @{
+            NSLocalizedDescriptionKey: message,
+            NSDebugDescriptionErrorKey: jsStack
+        };
+        NSError *error = [NSError errorWithDomain:WhiteConstErrorDomain code:-70100 userInfo:userInfo];
+        [self.slideDelegate onSlideResourceMaxRetries:url error:error];
+    }
+    return @"";
+}
+
+- (NSString *)slidePageStateChanged:(NSDictionary *)info
+{
+    if ([self.slideDelegate respondsToSelector:@selector(onSlidePageStateChanged:page:pageCount:)]) {
+        NSString *appId = info[@"appId"] ?: @"";
+        NSInteger page = [info[@"page"] integerValue];
+        NSInteger pageCount = [info[@"pageCount"] integerValue];
+        [self.slideDelegate onSlidePageStateChanged:appId page:page pageCount:pageCount];
     }
     return @"";
 }
@@ -139,6 +214,22 @@
         if ([self.slideDelegate respondsToSelector:@selector(onSlideError:errorMessage:slideId:slideIndex:)]) {
             [self.slideDelegate onSlideError:errorType errorMessage:errorMsg slideId:slideId slideIndex:slideIndex];
             return @"";
+        }
+    }
+    if ([dict[@"name"] isEqualToString:@"backgroundImageLoad"] &&
+        [self.delegate respondsToSelector:@selector(onBackgroundImageLoad:)]) {
+        @try {
+            [self.delegate onBackgroundImageLoad:[[WhiteBackgroundImageLoadEvent alloc] initWithDictionary:dict]];
+        } @catch (NSException *exception) {
+            NSLog(@"WhiteSDK onBackgroundImageLoad callback failed: %@", exception);
+        }
+    }
+    if ([dict[@"name"] isEqualToString:@"applianceInitLoadingChange"] &&
+        [self.delegate respondsToSelector:@selector(onApplianceInitLoadingChange:)]) {
+        @try {
+            [self.delegate onApplianceInitLoadingChange:[[WhiteApplianceInitLoadingChangeEvent alloc] initWithDictionary:dict]];
+        } @catch (NSException *exception) {
+            NSLog(@"WhiteSDK onApplianceInitLoadingChange callback failed: %@", exception);
         }
     }
     if (dict && [self.delegate respondsToSelector:@selector(customMessage:)]) {

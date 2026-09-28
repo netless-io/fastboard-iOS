@@ -17,6 +17,33 @@
 #import "WhiteAudioPcmDataDelegate.h"
 NS_ASSUME_NONNULL_BEGIN
 
+typedef void (^WhiteLocalLogCompletionHandler)(NSDictionary * _Nullable result, NSError * _Nullable error);
+
+@interface WhiteReloadBackgroundImageParams : WhiteObject
+@property (nonatomic, copy) NSString *source;
+@property (nonatomic, copy) NSString *viewId;
+@property (nonatomic, copy, nullable) NSString *scenePath;
+@property (nonatomic, copy, nullable) NSString *url;
+@end
+
+@interface WhiteReloadBackgroundImageResult : NSObject
+@property (nonatomic, assign, readonly) BOOL accepted;
+@property (nonatomic, assign, readonly) NSInteger reloadedCount;
+@property (nonatomic, copy, readonly, nullable) NSString *reason;
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary;
+@end
+
+typedef void (^WhiteReloadBackgroundImageCompletionHandler)(WhiteReloadBackgroundImageResult * _Nullable result, NSError * _Nullable error);
+
+@interface WhiteHasBackgroundImageParams : WhiteObject
+@property (nonatomic, copy) NSString *viewId;
+@property (nonatomic, copy) NSString *scenePath;
+@property (nonatomic, copy) NSString *imageUrl;
+@property (nonatomic, copy) NSArray<NSString *> *sources;
+@end
+
+typedef void (^WhiteHasBackgroundImageCompletionHandler)(BOOL exists, NSError * _Nullable error);
+
 /** 白板 SDK 相关方法。 */
 @interface WhiteSDK : NSObject
 
@@ -215,6 +242,36 @@ NS_ASSUME_NONNULL_BEGIN
  @param result 日志写入结果
  */
 - (void)requestSlideLogToFilePath:(NSString *)path result:(void(^)(BOOL success, NSError *error))result;
+
+#pragma mark - LocalLog
+
+/**
+ 获取 WebView 内本地日志状态。
+ */
+- (void)getLocalLogStateWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler;
+
+/**
+ 收集 WebView 内本地日志。该接口主要用于诊断。
+ */
+- (void)collectLocalLogsWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler;
+
+/**
+ 将 WebView 内本地日志刷新到持久化存储。
+ */
+- (void)flushLocalLogsWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler;
+
+/**
+ 触发 WebView 内本地日志上传。
+ */
+- (void)uploadLocalLogsWithCompletionHandler:(WhiteLocalLogCompletionHandler)completionHandler;
+
+/** 重新加载当前聚焦场景中此前加载失败的背景图片。 */
+- (void)reloadBackgroundImage:(WhiteReloadBackgroundImageParams *)params
+            completionHandler:(WhiteReloadBackgroundImageCompletionHandler)completionHandler;
+
+/** 查询指定白板、场景和 URL 是否已有任一来源的背景图。 */
+- (void)hasBackgroundImage:(WhiteHasBackgroundImageParams *)params
+         completionHandler:(WhiteHasBackgroundImageCompletionHandler)completionHandler;
 
 #pragma mark - Private
 - (void)setParameters:(NSDictionary *)parameters;
