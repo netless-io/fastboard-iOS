@@ -584,8 +584,10 @@ extension ViewController: WhiteCommonCallbackDelegate, WhiteSlideDelegate {
     }
 
     func onSlideResourceMaxRetries(_ url: String, error: Error) {
-        let resource = URLComponents(string: url)?.path ?? ""
-        print("Slide resource retries exhausted: \(resource) \(error.localizedDescription)")
+        let path = URLComponents(string: url)?.path
+        let resource = path.flatMap { $0.isEmpty ? nil : $0 } ?? "<unparsed-url>"
+        let failure = error as NSError
+        print("Slide resource retries exhausted: \(resource) \(failure.domain) \(failure.code)")
     }
 }
 

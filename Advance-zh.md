@@ -22,6 +22,10 @@
 let slide = config.whiteSdkConfiguration.whiteSlideAppParams ?? WhiteSlideAppParams()
 slide.resourceTimeout = 45_000
 config.whiteSdkConfiguration.whiteSlideAppParams = slide
+config.whiteRoomConfig.actionQueue = [
+    "enabled": true,
+    "drainTimeoutMs": 5_000
+]
 
 let fastRoom = Fastboard.createFastRoom(withFastRoomConfig: config)
 fastRoom.commonDelegate = observer
@@ -29,7 +33,9 @@ fastRoom.setSlideDelegate(observer)
 fastRoom.joinRoom()
 ```
 
-宿主持有 `observer`，并实现 `WhiteCommonCallbackDelegate.onRoomInitializationProgress` 和 `WhiteSlideDelegate.onSlideResourceMaxRetries`。注册委托应早于入房，便于接收早期初始化事件及恢复课件时的资源通知。 [Swift Example](./Example/Fastboard/ViewController.swift)
+`actionQueue` 的类型为 `[String: Any]?`。`enabled` 控制是否启用队列，`drainTimeoutMs` 是以毫秒为单位的队列排空等待上限。使用内嵌 Web SDK 2.16.64 时，省略配置或传 `nil` 会使用默认启用的队列。传入 `["enabled": false]` 可关闭队列。
+
+宿主持有 `observer`，并实现 `WhiteCommonCallbackDelegate.onRoomInitializationProgress` 和 `WhiteSlideDelegate.onSlideResourceMaxRetries`。入房前注册委托可接收到早期初始化事件和课件资源通知。可选预加载若已完成，后续设置的 `commonDelegate` 可通过 `onPreloadStateChange` 收到仍待投递的结果。 [Swift Example](./Example/Fastboard/ViewController.swift)
 
 ## 确认白板比例
 
