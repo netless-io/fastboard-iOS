@@ -64,6 +64,11 @@ final class FastboardDemoMenuController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let controller = ViewController()
         controller.enableAppliancePlugin = indexPath.row == 0
-        navigationController?.pushViewController(controller, animated: true)
+        if #available(iOS 13.0, *) {
+            navigationController?.pushViewController(controller, animated: true)
+        } else {
+            // On iOS 12 the animated push can leave the room view detached from the window.
+            navigationController?.pushViewController(controller, animated: false)
+        }
     }
 }
