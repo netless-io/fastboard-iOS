@@ -84,3 +84,5 @@ public func disconnectRoom()
   ```swift
   public func updateWritable(_ writable: Bool, completion: ((Error?)->Void)?
   ```
+
+Fastboard forwards Appliance Plugin initialization and failure events through the Whiteboard SDK's common delegate. [Appliance Plugin initialization callbacks](Advance.md#appliance-plugin-initialization-callbacks)

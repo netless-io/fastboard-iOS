@@ -68,7 +68,10 @@ public class FastRoom: NSObject {
     @objc
     public weak var delegate: FastRoomDelegate?
     
-    /// Proxy for whiteSDK delegate
+    /// Observes WhiteSDK callbacks while preserving Fastboard's internal handling.
+    /// Set before joinRoom() to receive the initial onApplianceInitLoadingChange events.
+    /// A terminal renderer failure has loading=false, phase="ready", status="error".
+    /// The proxy holds this delegate weakly; the caller must retain it.
     @objc
     public var commonDelegate: WhiteCommonCallbackDelegate? {
         get { sdkDelegateProxy.target as? WhiteCommonCallbackDelegate }

@@ -19,8 +19,11 @@ public enum Region: Int {
     case SG
     /// India
     case IN
-    /// England
+    /// London (deprecated)
+    @available(*, deprecated, message: "Use EU instead")
     case GB
+    /// Europe (Frankfurt)
+    case EU
     
     func toWhiteRegion() -> WhiteRegionKey {
         switch self {
@@ -34,6 +37,8 @@ public enum Region: Int {
             return .IN
         case .GB:
             return .GB
+        case .EU:
+            return .EU
         }
     }
 }
