@@ -14,7 +14,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UINavigationController(rootViewController: FastboardDemoMenuController())
+        window.makeKeyAndVisible()
+        self.window = window
         return true
     }
 
@@ -42,3 +45,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 }
 
+final class FastboardDemoMenuController: UITableViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Fastboard"
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "demo")
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 2 }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "demo", for: indexPath)
+        cell.textLabel?.text = indexPath.row == 0 ? "Appliance Plugin 白板（开启）" : "标准白板（未开启）"
+        cell.accessoryType = .disclosureIndicator
+        return cell
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let controller = ViewController()
+        controller.enableAppliancePlugin = indexPath.row == 0
+        navigationController?.pushViewController(controller, animated: true)
+    }
+}
