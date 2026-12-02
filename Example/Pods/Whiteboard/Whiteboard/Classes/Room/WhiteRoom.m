@@ -13,12 +13,14 @@
 #import "WhiteObject.h"
 #import "WhiteDisplayerState+Private.h"
 #import "WhiteBoardView+Private.h"
+#import "WhiteCommonCallbacks.h"
 
 @interface WhiteRoom()<WKNavigationDelegate>
 @property (nonatomic, assign, readwrite) NSTimeInterval delay;
 @property (nonatomic, assign, readwrite) WhiteRoomPhase phase;
 @property (nonatomic, strong, readwrite) WhiteRoomState *state;
 @property (nonatomic, assign, readwrite) BOOL disconnectedBySelf;
+@property (nonatomic, assign) BOOL rendererTerminated;
 
 @end
 
@@ -152,9 +154,9 @@
     [self.applePencilDrawHandler invalidate];
     self.applePencilDrawHandler = nil;
     [self.bridge callHandler:@"room.disconnect" completionHandler:^(id  _Nullable value) {
-        if (completeHandler) {
-            completeHandler();
-        }
+        // Legacy completion means this call ended. The owner retains a failed close;
+        // leaveRoomWithCompletionHandler provides its error when the caller needs it.
+        if (completeHandler) completeHandler();
     }];
 }
 
@@ -371,24 +373,54 @@
     }];
 }
 
+// Legacy callbacks have no NSError parameter. Report failures through the existing
+// common callback and still finish the operation with NO/empty ID (or void for closeApp).
+- (BOOL)white_reportBridgeError:(id)value
+{
+    id decoded = value;
+    if ([value isKindOfClass:NSString.class]) {
+        NSData *data = [value dataUsingEncoding:NSUTF8StringEncoding];
+        decoded = [NSJSONSerialization JSONObjectWithData:data options:NSJSONReadingFragmentsAllowed error:nil];
+    }
+    if (![decoded isKindOfClass:NSDictionary.class]) return NO;
+    NSDictionary *payload = decoded[@"__error"];
+    if (![payload isKindOfClass:NSDictionary.class]) return NO;
+    NSError *error = [NSError errorWithDomain:WhiteConstErrorDomain code:-1000 userInfo:@{
+        NSLocalizedDescriptionKey: payload[@"message"] ?: @"Unknown exception",
+        NSDebugDescriptionErrorKey: payload[@"jsStack"] ?: @"Unknown stack"
+    }];
+    id<WhiteCommonCallbackDelegate> delegate = ((WhiteBoardView *)self.bridge).commonCallbacks.delegate;
+    if ([delegate respondsToSelector:@selector(throwError:)]) [delegate throwError:error];
+    return YES;
+}
+
 - (void)nextPage:(void(^ _Nullable)(BOOL success))completionHandler
 {
-    [self.bridge callHandler:@"room.nextPage" completionHandler:^(id  _Nullable value) {
-        if (completionHandler) { completionHandler([value boolValue]); }
+    [self.bridge callHandler:@"room.nextPage" completionHandler:^(id _Nullable value) {
+        BOOL failed = [self white_reportBridgeError:value];
+        if (completionHandler) completionHandler(!failed && [value isKindOfClass:NSNumber.class] && [value boolValue]);
     }];
 }
 
 - (void)prevPage:(void(^ _Nullable)(BOOL success))completionHandler
 {
-    [self.bridge callHandler:@"room.prevPage" completionHandler:^(id  _Nullable value) {
-        if (completionHandler) { completionHandler([value boolValue]); }
+    [self.bridge callHandler:@"room.prevPage" completionHandler:^(id _Nullable value) {
+        BOOL failed = [self white_reportBridgeError:value];
+        if (completionHandler) completionHandler(!failed && [value isKindOfClass:NSNumber.class] && [value boolValue]);
     }];
 }
 
 #pragma mark - Text API
 
 - (void)insertText:(CGFloat)x y:(CGFloat)y textContent:(NSString *)textContent completionHandler:(void (^)(NSString * _Nonnull))completionHandler {
-    [self.bridge callHandler:@"room.insertText" arguments:@[@(x), @(y), textContent] completionHandler:completionHandler];
+    [self.bridge callHandler:@"room.insertText" arguments:@[@(x), @(y), textContent] completionHandler:^(id _Nullable value) {
+        BOOL failed = [self white_reportBridgeError:value];
+        if (!failed && ![value isKindOfClass:NSString.class]) {
+            [self white_reportBridgeError:@{@"__error": @{@"message": @"Expected string text identifier"}}];
+            failed = YES;
+        }
+        if (completionHandler) completionHandler(failed ? @"" : value);
+    }];
 }
 
 - (void)updateText:(NSString *)textId textContent:(NSString *)textContent {
@@ -587,70 +619,28 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
 
 #pragma mark - WKNavigationDelegate
 - (void)webViewWebContentProcessDidTerminate:(WKWebView *)webView {
-    if ([webView isKindOfClass:[WhiteBoardView class]]) {
-        [(WhiteBoardView *)webView logDebugViewStateWithReason:@"webViewWebContentProcessDidTerminate" force:YES];
-    }
+    if (![webView isKindOfClass:WhiteBoardView.class]) return;
+    WhiteBoardView *board = (WhiteBoardView *)webView;
+    WhiteRoom *currentRoom = board.roomCallbacks.room ?: board.room;
+    if (currentRoom != self || self.rendererTerminated) return;
+    self.rendererTerminated = YES;
+    // Capture this Room's delegates before teardown or a reentrant host rebuild.
+    id<WhiteRoomCallbackDelegate> roomDelegate = board.roomCallbacks.delegate;
+    id<WhiteCommonCallbackDelegate> commonDelegate = board.commonCallbacks.delegate;
+    BOOL phaseChanged = self.phase != WhiteRoomPhaseDisconnected;
+    NSError *error = [NSError errorWithDomain:WhiteConstErrorDomain code:-500 userInfo:@{NSLocalizedDescriptionKey: @"Renderer exited; local host has been destroyed"}];
     [self updatePhase:WhiteRoomPhaseDisconnected];
-    if ([self.bridge.roomCallbacks.delegate respondsToSelector:@selector(fireRoomStateChanged:)]) {
-        [self.bridge.roomCallbacks.delegate firePhaseChanged:WhiteRoomPhaseDisconnected];
+    [board logDebugViewStateWithReason:@"webViewWebContentProcessDidTerminate" force:YES];
+    [board whiteDestroy];
+    if (phaseChanged && [roomDelegate respondsToSelector:@selector(firePhaseChanged:)]) {
+        [roomDelegate firePhaseChanged:WhiteRoomPhaseDisconnected];
     }
-    self.reloadFromMemoryIssueTimes += 1;
-    /**
-     目前发现只要是 WebCrash
-     如果是在前台，会直接发送这个通知
-     如果是在后台，那么会等当前 App 进入前台之后，再发送这个通知
-     
-     具体的恢复操作：
-     1. 设置状态为断连, 通知 delegate.firePhaseChanged:
-     2. 设置 Crash 次数 + 1, 检测是否 Crash 超过 3 次，如果超过 3 次则抛出一个 -500 的 sdk 错误。流程结束
-     3. 记录错误日志到room对象上
-     4. 通知commonDelegate.startRecoveringFromMemoryIssues
-     5. 重新加载 web 资源, 加载成功之后，通过命令回放恢复房间状态，具体回放哪些命令，查看 WhiteboardView.m 中 recorder 的初始化
-     6. 重新获取房间状态，如果房间连接成功，通知delegate.fireRoomStateChanged:。如果连接失败，则通知 delegate.endRecoveringFromMemoryIssues fail。 连接成功后，会将记载的日志上传
-     7. 刷新 ApplePencil 状态
-     8. 通知 delegate.endRecoveringFromMemoryIssues success
-     */
-    if (self.reloadFromMemoryIssueTimes > 3) {
-        NSDictionary *userInfo = @{NSLocalizedDescriptionKey: @"Whiteboard terminate from memory issue, try reload later", NSDebugDescriptionErrorKey: @""};
-        if ([self.bridge.commonCallbacks.delegate respondsToSelector:@selector(throwError:)]) {
-            [self.bridge.commonCallbacks.delegate throwError:[NSError errorWithDomain:WhiteConstErrorDomain code:-500 userInfo:userInfo]];
-        }
-        return;
+    if ([roomDelegate respondsToSelector:@selector(fireDisconnectWithError:)]) {
+        [roomDelegate fireDisconnectWithError:error.localizedDescription];
     }
-    NSString *terminateTime = [NSDateFormatter localizedStringFromDate:[NSDate date] dateStyle:NSDateFormatterFullStyle timeStyle:NSDateFormatterLongStyle];
-    NSString *terminateLog = [NSString stringWithFormat:@"webViewWebContentProcessDidTerminate, date %@, terminate times %d", terminateTime, self.reloadFromMemoryIssueTimes];
-    [self.unsentNativeLogs addObject:terminateLog];
-    if ([self.bridge.commonCallbacks.delegate respondsToSelector:@selector(startRecoveringFromMemoryIssues)]) {
-        [self.bridge.commonCallbacks.delegate startRecoveringFromMemoryIssues];
+    if ([commonDelegate respondsToSelector:@selector(throwError:)]) {
+        [commonDelegate throwError:error];
     }
-    __weak typeof(self) weakSelf = self;
-    [(WhiteBoardView *)webView reloadFromCrash:^{
-        if (weakSelf.phase == WhiteRoomPhaseConnected) {
-            // 成功后重新恢复状态
-            [weakSelf getRoomStateWithResult:^(WhiteRoomState * _Nonnull state) {
-                [weakSelf updateRoomState:state];
-                if ([weakSelf.bridge.roomCallbacks.delegate respondsToSelector:@selector(fireRoomStateChanged:)]) {
-                    [weakSelf.bridge.roomCallbacks.delegate fireRoomStateChanged:state];
-                }
-                // 重新连接一次 ApplePencil
-                if (self.applePencilDrawHandler) {
-                    // 如果之前有切换掉的 appliance ，给切换回来
-                    [self.applePencilDrawHandler recoverApplianceFromTempRemove];
-                    [weakSelf prepareForApplePencilDrawOnly:self.applePencilDrawHandler.drawOnlyApplePencil];
-                }
-                if ([self.bridge.commonCallbacks.delegate respondsToSelector:@selector(endRecoveringFromMemoryIssues:)]) {
-                    [weakSelf.bridge.commonCallbacks.delegate endRecoveringFromMemoryIssues:TRUE];
-                }
-                [weakSelf.bridge logDebugViewStateWithReason:@"reloadFromCrash.success" force:YES];
-            }];
-        } else {
-            // 失败后就不再继续
-            if ([self.bridge.commonCallbacks.delegate respondsToSelector:@selector(endRecoveringFromMemoryIssues:)]) {
-                [weakSelf.bridge.commonCallbacks.delegate endRecoveringFromMemoryIssues:FALSE];
-            }
-            [weakSelf.bridge logDebugViewStateWithReason:@"reloadFromCrash.failed" force:YES];
-        }
-    }];
 }
 
 #pragma mark - MainView
@@ -683,6 +673,7 @@ static NSString * const RoomSyncNamespace = @"room.sync.%@";
 
 - (void)closeApp:(NSString *)appId completionHandler:(void (^)(void))completionHandler {
     [self.bridge callHandler:@"room.closeApp" arguments:@[appId] completionHandler:^(id  _Nullable value) {
+        [self white_reportBridgeError:value];
         if (completionHandler) {
             completionHandler();
         }

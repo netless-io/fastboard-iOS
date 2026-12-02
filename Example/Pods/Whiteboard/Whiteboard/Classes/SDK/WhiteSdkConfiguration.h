@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "WhiteConsts.h"
 #import "WhiteSlideAppParams.h"
+#import "WhiteAppliancePluginOptions.h"
 
 
 typedef NS_ENUM(NSInteger, WhiteDeviceType) {
@@ -123,6 +124,28 @@ FOUNDATION_EXPORT WhiteSDKLoggerReportModeKey const WhiteSDKLoggerReportBan;
  @since 2.8.0 
  */
 @property (nonatomic, copy) NSString *appIdentifier;
+
+/** Region -> this platform's public OSS latest.json URL. No OSS credentials are needed.
+ Missing region or unreadable JSON keeps local parameters. Construction prefetch has no deadline;
+ joinRoom waits up to 5 seconds for the pending prefetch before its normal fallback.
+ Example: @{ @"cn-hz": @"https://example.cn/ios/latest.json", @"sg": @"https://example.com/ios/latest.json" }.
+ Supply iOS configuration URLs on iOS.
+ */
+@property (nonatomic, copy, nullable) NSDictionary<NSString *, NSString *> *dynamicConfig;
+
+/**
+ 是否提前查询并下载房间模型，默认 NO。
+ 仅对已完成服务端准备的项目和区域显式开启，必须在构造 WhiteSDK 前设置。
+ 关闭时不请求模型预加载接口，由正常入房握手加载模型；不影响动态配置、教具或课件资源策略。
+ */
+@property (nonatomic, assign) BOOL enableModelPreload;
+
+/**
+ 构造 WhiteSDK 时后台预加载的 App 类。nil 或 @[] 关闭；只有显式非空列表才开启。
+ 可选值（大小写固定）：@"Slide"、@"Presentation"、@"MediaPlayer"、@"DocsViewer"。
+ 仅准备 App 类，不创建实例或加载课件内容；独立于 enableModelPreload。
+ */
+@property (nonatomic, copy, nullable) NSArray<NSString *> *preloadBuiltinApps;
 
 /**
  是否监听图片加载失败事件。
@@ -257,8 +280,15 @@ FOUNDATION_EXPORT WhiteSDKLoggerReportModeKey const WhiteSDKLoggerReportBan;
  启用 Appliance插件。
  启用后，原基础教具将被替换。请确保同一房间的所有终端使用相同配置。
  默认为 NO。
+ 仅启用教具功能；默认在入房后初始化，不触发预加载。
  */
 @property (nonatomic, assign) BOOL enableAppliancePlugin;
+/** 显式提前准备教具探针及所需 Worker，默认 NO。仅 enableAppliancePlugin 同时为 YES 生效。
+ mainThread 不准备 Worker；useSimple 省略或 YES 仅准备 Full Worker。 */
+@property (nonatomic, assign) BOOL enablePreLoadAppliancePlugin;
+/** Optional SDK defaults prepared before join; WhiteRoomConfig keeps its per-room override.
+ Omit to use plugin defaults, including useWorker: "auto", unless overridden by dynamic configuration. */
+@property (nonatomic, strong, nullable) WhiteAppliancePluginOptions *appliancePluginOptions;
 
 /**
  * 配置白板的 API 服务器域名列表，可以用于服务器代理。配置后，白板不再使用 sdk 自带配置。

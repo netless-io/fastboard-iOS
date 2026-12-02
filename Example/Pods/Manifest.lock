@@ -2,15 +2,15 @@ PODS:
   - Fastboard (1.4.6):
     - Fastboard/core (= 1.4.6)
   - Fastboard/core (1.4.6):
-    - Whiteboard (= 2.16.145)
+    - Whiteboard (= 2.16.152)
   - Masonry (1.1.0)
   - NTLBridge (4.0.0)
   - SnapKit (5.6.0)
   - White_YYModel (1.0.7)
-  - Whiteboard (2.16.145):
-    - Whiteboard/Whiteboard-Basic (= 2.16.145)
-  - Whiteboard/Resource (2.16.145)
-  - Whiteboard/Whiteboard-Basic (2.16.145):
+  - Whiteboard (2.16.152):
+    - Whiteboard/Whiteboard-Basic (= 2.16.152)
+  - Whiteboard/Resource (2.16.152)
+  - Whiteboard/Whiteboard-Basic (2.16.152):
     - NTLBridge (~> 4.0.0)
     - White_YYModel
     - Whiteboard/Resource
@@ -19,7 +19,7 @@ DEPENDENCIES:
   - Fastboard (from `../`)
   - Masonry
   - SnapKit
-  - Whiteboard (= 2.16.145)
+  - Whiteboard (= 2.16.152)
 
 SPEC REPOS:
   trunk:
@@ -34,13 +34,13 @@ EXTERNAL SOURCES:
     :path: "../"
 
 SPEC CHECKSUMS:
-  Fastboard: a152967b21b2ff8a4a82637f2766174eb0aca072
+  Fastboard: ec9bb4032c54861d489ff987997c52202826d6cb
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   NTLBridge: b90c5bd836f221ee9eee0ea04518f50882b2d6d9
   SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25
   White_YYModel: 76d9165d5aa2eb7b730125ba6510044b0308e8c9
-  Whiteboard: 19b649dc1f32c389a2f68fc8a131f68a0ea7938d
+  Whiteboard: 7fdeb2ca4ce26ca2d6937b0859ed68b5b4c15821
 
-PODFILE CHECKSUM: ac62953a662a2be3fe579490f5e626ed4acad5ae
+PODFILE CHECKSUM: 6aa8289731d93978468e583cc155192441ceebf3
 
 COCOAPODS: 1.16.2

@@ -84,8 +84,13 @@ class ViewController: UIViewController {
                                            region: .CN,
                                            userUID: "some-unique-id")
         config.customOverlay = custom
+        let slideParams = config.whiteSdkConfiguration.whiteSlideAppParams ?? WhiteSlideAppParams()
+        slideParams.resourceTimeout = 45_000
+        config.whiteSdkConfiguration.whiteSlideAppParams = slideParams
         let fastRoom = Fastboard.createFastRoom(withFastRoomConfig: config)
         fastRoom.delegate = self
+        fastRoom.commonDelegate = self
+        fastRoom.setSlideDelegate(self)
         let fastRoomView = fastRoom.view
         view.autoresizesSubviews = true
         view.addSubview(fastRoomView)
@@ -571,6 +576,19 @@ class ViewController: UIViewController {
             self.fastRoom.room?.addApp(appParams, completionHandler: { _ in })
         })
     ])
+}
+
+extension ViewController: WhiteCommonCallbackDelegate, WhiteSlideDelegate {
+    func onRoomInitializationProgress(_ event: WhiteRoomInitializationProgressEvent) {
+        print("Whiteboard initialization: \(event.stage) \(event.status) \(event.nativeElapsedMs) ms")
+    }
+
+    func onSlideResourceMaxRetries(_ url: String, error: Error) {
+        let path = URLComponents(string: url)?.path
+        let resource = path.flatMap { $0.isEmpty ? nil : $0 } ?? "<unparsed-url>"
+        let failure = error as NSError
+        print("Slide resource retries exhausted: \(resource) \(failure.domain) \(failure.code)")
+    }
 }
 
 extension ViewController: FastRoomDelegate {

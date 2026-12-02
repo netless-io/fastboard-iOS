@@ -14,7 +14,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/netless-io/Whiteboard-iOS.git", exact: "2.16.145"),
+        .package(url: "https://github.com/netless-io/Whiteboard-iOS.git", exact: "2.16.152"),
     ],
     targets: [
         .testTarget(name: "FastboardIntegrationTests", dependencies: ["Fastboard"], path: "Tests/Integration"),

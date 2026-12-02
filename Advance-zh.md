@@ -1,4 +1,5 @@
 
+- [入房埋点与动态 PPT 配置](#入房埋点与动态-ppt-配置)
 - [确认白板比例](#确认白板比例)
 - [插入多媒体内容](#插入多媒体内容)
 - [自定义App插件](#自定义app插件)
@@ -12,6 +13,29 @@
   - [自定义工具栏](#自定义工具栏)
   - [跟随Pencil行为](#跟随pencil行为)
 - [使用YYKit](#使用yykit)
+
+## 入房埋点与动态 PPT 配置
+
+创建 `FastRoom` 之前，可以通过 `whiteSdkConfiguration.whiteSlideAppParams` 配置单次 Slide 资源超时，以及通过 `whiteRoomConfig.actionQueue` 配置本次入房的操作队列。
+
+```swift
+let slide = config.whiteSdkConfiguration.whiteSlideAppParams ?? WhiteSlideAppParams()
+slide.resourceTimeout = 45_000
+config.whiteSdkConfiguration.whiteSlideAppParams = slide
+config.whiteRoomConfig.actionQueue = [
+    "enabled": true,
+    "drainTimeoutMs": 5_000
+]
+
+let fastRoom = Fastboard.createFastRoom(withFastRoomConfig: config)
+fastRoom.commonDelegate = observer
+fastRoom.setSlideDelegate(observer)
+fastRoom.joinRoom()
+```
+
+`actionQueue` 的类型为 `[String: Any]?`。`enabled` 控制是否启用队列，`drainTimeoutMs` 是以毫秒为单位的队列排空等待上限。使用内嵌 Web SDK 2.16.64 时，省略配置或传 `nil` 会使用默认启用的队列。传入 `["enabled": false]` 可关闭队列。
+
+宿主持有 `observer`，并实现 `WhiteCommonCallbackDelegate.onRoomInitializationProgress` 和 `WhiteSlideDelegate.onSlideResourceMaxRetries`。入房前注册委托可接收到早期初始化事件和课件资源通知。可选预加载若已完成，后续设置的 `commonDelegate` 可通过 `onPreloadStateChange` 收到仍待投递的结果。 [Swift Example](./Example/Fastboard/ViewController.swift)
 
 ## 确认白板比例
 

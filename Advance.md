@@ -1,5 +1,6 @@
 [中文](Advance-zh.md)
 
+- [Room initialization and Slide options](#room-initialization-and-slide-options)
 - [Confirm whiteboard ratio](#confirm-whiteboard-ratio)
 - [Inserting multimedia content](#inserting-multimedia-content)
 - [Custom App Plugin](#custom-app-plugin)
@@ -13,6 +14,29 @@
   - [Customized overlay](#customized-overlay)
   - [Follow ApplePencil preferred behavior](#follow-applepencil-preferred-behavior)
 - [Using YYKit](#using-yykit)
+
+## Room initialization and Slide options
+
+Set the per-resource Slide timeout and the room's Action Queue options before creating the `FastRoom`.
+
+```swift
+let slide = config.whiteSdkConfiguration.whiteSlideAppParams ?? WhiteSlideAppParams()
+slide.resourceTimeout = 45_000
+config.whiteSdkConfiguration.whiteSlideAppParams = slide
+config.whiteRoomConfig.actionQueue = [
+    "enabled": true,
+    "drainTimeoutMs": 5_000
+]
+
+let fastRoom = Fastboard.createFastRoom(withFastRoomConfig: config)
+fastRoom.commonDelegate = observer
+fastRoom.setSlideDelegate(observer)
+fastRoom.joinRoom()
+```
+
+`actionQueue` accepts `[String: Any]?`. `enabled` controls the queue and `drainTimeoutMs` sets its drain deadline in milliseconds. With the bundled Web SDK 2.16.64, omitting the configuration or passing `nil` uses the enabled default. Set `["enabled": false]` to disable it.
+
+Keep a strong reference to `observer` and implement `WhiteCommonCallbackDelegate.onRoomInitializationProgress` and `WhiteSlideDelegate.onSlideResourceMaxRetries`. Register the delegates before joining to receive early initialization and Slide resource callbacks. If optional preloading has finished with a result still pending delivery, setting `commonDelegate` delivers it through `onPreloadStateChange`. [Swift Example](./Example/Fastboard/ViewController.swift)
 
 ## Confirm whiteboard ratio
 

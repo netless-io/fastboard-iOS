@@ -72,7 +72,11 @@ public class FastRoom: NSObject {
     @objc
     public var commonDelegate: WhiteCommonCallbackDelegate? {
         get { sdkDelegateProxy.target as? WhiteCommonCallbackDelegate }
-        set { sdkDelegateProxy.target = newValue }
+        set {
+            sdkDelegateProxy.target = newValue
+            // Ask WhiteSDK to deliver any cached preload result to the updated proxy target.
+            whiteSDK?.setCommonCallbackDelegate(sdkDelegateProxy)
+        }
     }
 
     /// Proxy for whiteRoom delegate
