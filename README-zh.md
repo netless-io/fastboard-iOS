@@ -83,3 +83,5 @@ public func disconnectRoom()
   ```swift
   public func updateWritable(_ writable: Bool, completion: ((Error?)->Void)?
   ```
+
+教具初始化完成和异常回调见 [进阶说明](Advance-zh.md#教具初始化回调)，复用底层 Whiteboard 的 commonDelegate。

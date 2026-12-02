@@ -45,6 +45,16 @@ class ViewController: UIViewController {
     }
     
     var fastRoom: FastRoom!
+    var enableAppliancePlugin = true
+    private let demoUID = "fastboard-ios-" + UUID().uuidString
+    private var reloadingFastboard = false
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if isMovingFromParent || navigationController == nil {
+            fastRoom?.disconnectRoom()
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -82,8 +92,11 @@ class ViewController: UIViewController {
                                            roomUUID: RoomInfo.ROOMUUID.value,
                                            roomToken: RoomInfo.ROOMTOKEN.value,
                                            region: .CN,
-                                           userUID: "some-unique-id")
+                                           userUID: demoUID)
         config.customOverlay = custom
+        config.whiteSdkConfiguration.enableAppliancePlugin = enableAppliancePlugin
+        config.whiteRoomConfig.undoCacheScenesCount = 32
+        title = enableAppliancePlugin ? "Appliance Plugin · 连接中" : "标准白板 · 连接中"
         let slideParams = config.whiteSdkConfiguration.whiteSlideAppParams ?? WhiteSlideAppParams()
         slideParams.resourceTimeout = 45_000
         config.whiteSdkConfiguration.whiteSlideAppParams = slideParams
@@ -131,12 +144,20 @@ class ViewController: UIViewController {
         activity.startAnimating()
         exampleControlView.isHidden = true
         mediaControlView.isHidden = true
-        fastRoom.joinRoom { _ in
-            activity.stopAnimating()
-            self.exampleControlView.isHidden = false
-            self.mediaControlView.isHidden = false
-        }
         self.fastRoom = fastRoom
+        let onJoined: (Result<WhiteRoom, FastRoomError>) -> Void = { [weak self] result in
+            activity.stopAnimating()
+            guard let self = self else { return }
+            switch result {
+            case .success:
+                self.exampleControlView.isHidden = false
+                self.mediaControlView.isHidden = false
+                self.title = self.enableAppliancePlugin ? "Appliance Plugin · 已入房" : "标准白板 · 已入房"
+            case .failure:
+                self.title = "入房失败，请检查房间配置"
+            }
+        }
+        fastRoom.joinRoom(completionHandler: onJoined)
     }
     
     func setupMediaTools() {
@@ -162,10 +183,17 @@ class ViewController: UIViewController {
     }
     
     func reloadFastboard(overlay: FastRoomOverlay? = nil) {
-        fastRoom.view.removeFromSuperview()
-        exampleControlView.removeFromSuperview()
-        setupFastboard(custom: overlay)
-        setupBottomTools()
+        guard !reloadingFastboard else { return }
+        reloadingFastboard = true
+        fastRoom.disconnectRoom { [weak self] in
+            guard let self = self else { return }
+            self.reloadingFastboard = false
+            guard self.view.window != nil else { return }
+            self.fastRoom.view.removeFromSuperview()
+            self.exampleControlView.removeFromSuperview()
+            self.setupFastboard(custom: overlay)
+            self.setupBottomTools()
+        }
     }
     
     var isHide = false {
@@ -339,10 +367,15 @@ class ViewController: UIViewController {
     
     lazy var exampleItems: [ExampleItem] = {
         var array: [ExampleItem] = [
-            .init(title: NSLocalizedString("Reset", comment: ""), status: nil, clickBlock: { [unowned self] _ in
+            .init(title: NSLocalizedString("Reset", comment: ""), status: nil, clickBlock: { [weak self] _ in
+                guard let self = self else { return }
+                self.fastRoom.disconnectRoom()
                 let vc = ViewController()
+                vc.enableAppliancePlugin = self.enableAppliancePlugin
                 vc.usingCustomTheme = false
-                UIApplication.shared.keyWindow?.rootViewController = vc
+                if let navigation = self.navigationController {
+                    navigation.setViewControllers(navigation.viewControllers.dropLast() + [vc], animated: false)
+                }
             }),
             .init(title: NSLocalizedString("Update Default Theme", comment: ""), status: "\(self.currentTheme)", clickBlock: { [unowned self] item in
                 item.status = "\(self.applyNextTheme())"
@@ -353,10 +386,12 @@ class ViewController: UIViewController {
             .init(title: NSLocalizedString("Custom Pencil Colors", comment: ""), status: NSLocalizedString(usingCustomTheme ? "On" : "Off", comment: ""), clickBlock: { [unowned self] _ in
                 self.usingCustomPanelItemColor = !self.usingCustomPanelItemColor
             }),
-            .init(title: NSLocalizedString("Update iPhone Items", comment: ""), status: NSLocalizedString(usingCustomPhoneItems ? "On" : "Off", comment: ""), clickBlock: { _ in
+            .init(title: NSLocalizedString("Update iPhone Items", comment: ""), status: NSLocalizedString(usingCustomPhoneItems ? "On" : "Off", comment: ""), clickBlock: { [weak self] _ in
+                guard let self = self else { return }
                 self.usingCustomPhoneItems = !self.usingCustomPhoneItems
             }),
-            .init(title: NSLocalizedString("Update Pad Items", comment: ""), status: NSLocalizedString(usingCustomPadItems ? "On" : "Off", comment: ""), clickBlock: { _ in
+            .init(title: NSLocalizedString("Update Pad Items", comment: ""), status: NSLocalizedString(usingCustomPadItems ? "On" : "Off", comment: ""), clickBlock: { [weak self] _ in
+                guard let self = self else { return }
                 self.usingCustomPadItems = !self.usingCustomPadItems
             }),
             .init(title: NSLocalizedString("Update ToolBar Direction", comment: ""), status: NSLocalizedString("Left", comment: ""), clickBlock: { [unowned self] item in
@@ -482,7 +517,8 @@ class ViewController: UIViewController {
     
     func insertItem(_ item: StorageItem) {
         if item.fileType == .img {
-            URLSession.shared.downloadTask(with: URLRequest(url: item.fileURL)) { url, r, err in
+            guard let targetRoom = fastRoom, let targetNativeRoom = targetRoom.room else { return }
+            URLSession.shared.downloadTask(with: URLRequest(url: item.fileURL)) { [weak self, weak targetRoom, weak targetNativeRoom] url, _, _ in
                 guard
                     let url = url,
                     let data = try? Data(contentsOf: url),
@@ -490,8 +526,15 @@ class ViewController: UIViewController {
                 else {
                     return
                 }
-                self.fastRoom.insertImg(item.fileURL, imageSize: img.size)
+                DispatchQueue.main.async {
+                    guard let self = self, let targetRoom = targetRoom,
+                          let targetNativeRoom = targetNativeRoom,
+                          self.fastRoom === targetRoom,
+                          targetRoom.room === targetNativeRoom else { return }
+                    targetRoom.insertImg(item.fileURL, imageSize: img.size)
+                }
             }.resume()
+            return
         }
         if item.fileType == .video ||
             item.fileType == .music {
@@ -533,8 +576,27 @@ class ViewController: UIViewController {
     
     // MARK: Lazy
     lazy var exampleControlView = ExampleControlView(items: exampleItems)
+
+    // Self-contained static image pages. Real documents use the converter's image-page list.
+    private func presentationExamplePages() -> [WhitePptPage] {
+        let size = CGSize(width: 960, height: 540)
+        return (1...2).compactMap { page in
+            let image = UIGraphicsImageRenderer(size: size).image { context in
+                (page == 1 ? UIColor.systemBlue : UIColor.systemTeal).setFill()
+                context.fill(CGRect(origin: .zero, size: size))
+                ("Presentation · \(page) / 2" as NSString).draw(at: CGPoint(x: 64, y: 220), withAttributes: [
+                    .font: UIFont.boldSystemFont(ofSize: 56), .foregroundColor: UIColor.white
+                ])
+            }
+            guard let data = image.pngData() else { return nil }
+            return WhitePptPage(src: "data:image/png;base64," + data.base64EncodedString(), size: size)
+        }
+    }
     
     lazy var mediaControlView = ExampleControlView(items: [
+        .init(title: "Insert Presentation", status: nil, clickBlock: { [unowned self] _ in
+            self.fastRoom.insertPresentation(self.presentationExamplePages(), title: "Presentation 示例")
+        }),
         .init(title: NSLocalizedString("Insert Mock PPTX", comment: ""), status: nil, clickBlock: { [unowned self] _ in
             if let item = storage.first(where: { $0.taskType == .dynamic }) {
                 self.insertItem(item)
@@ -579,6 +641,10 @@ class ViewController: UIViewController {
 }
 
 extension ViewController: WhiteCommonCallbackDelegate, WhiteSlideDelegate {
+    func onApplianceInitLoadingChange(_ event: WhiteApplianceInitLoadingChangeEvent) {
+        NSLog("[FastboardDemo] appliance init loading=%d phase=%@ status=%@", event.loading, event.phase, event.status)
+    }
+
     func onRoomInitializationProgress(_ event: WhiteRoomInitializationProgressEvent) {
         print("Whiteboard initialization: \(event.stage) \(event.status) \(event.nativeElapsedMs) ms")
     }

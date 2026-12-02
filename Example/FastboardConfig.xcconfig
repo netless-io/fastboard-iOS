@@ -12,3 +12,7 @@
 APPID =
 ROOMUUID =
 ROOMTOKEN =
+FASTBOARD_DEMO_BUNDLE_ID = fastboard.-
+
+// Local test credentials; never commit this optional file.
+#include? "FastboardConfig.local.xcconfig"
