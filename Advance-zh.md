@@ -1,4 +1,5 @@
 
+- [入房埋点与动态 PPT 配置](#入房埋点与动态-ppt-配置)
 - [确认白板比例](#确认白板比例)
 - [插入多媒体内容](#插入多媒体内容)
 - [自定义App插件](#自定义app插件)
@@ -12,6 +13,23 @@
   - [自定义工具栏](#自定义工具栏)
   - [跟随Pencil行为](#跟随pencil行为)
 - [使用YYKit](#使用yykit)
+
+## 入房埋点与动态 PPT 配置
+
+创建 `FastRoom` 之前，可以通过 `whiteSdkConfiguration.whiteSlideAppParams` 配置单次 Slide 资源超时，以及通过 `whiteRoomConfig.actionQueue` 配置本次入房的操作队列。
+
+```swift
+let slide = config.whiteSdkConfiguration.whiteSlideAppParams ?? WhiteSlideAppParams()
+slide.resourceTimeout = 45_000
+config.whiteSdkConfiguration.whiteSlideAppParams = slide
+
+let fastRoom = Fastboard.createFastRoom(withFastRoomConfig: config)
+fastRoom.commonDelegate = observer
+fastRoom.setSlideDelegate(observer)
+fastRoom.joinRoom()
+```
+
+宿主持有 `observer`，并实现 `WhiteCommonCallbackDelegate.onRoomInitializationProgress` 和 `WhiteSlideDelegate.onSlideResourceMaxRetries`。注册委托应早于入房，便于接收早期初始化事件及恢复课件时的资源通知。 [Swift Example](./Example/Fastboard/ViewController.swift)
 
 ## 确认白板比例
 

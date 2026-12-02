@@ -23,8 +23,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/netless-io/Whiteboard-iOS",
       "state" : {
-        "revision" : "d4f005ae995c22bc8e32ecf6e2f18db23d257f2e",
-        "version" : "2.16.145"
+        "revision" : "0fd63f045913ee0035217ecb62ea7e9fbcb2aaf8",
+        "version" : "2.16.152"
       }
     }
   ],

@@ -27,7 +27,7 @@
       "exclude_files": "Fastboard/Classes/include",
       "dependencies": {
         "Whiteboard": [
-          "2.16.145"
+          "2.16.152"
         ]
       },
       "resource_bundles": {
