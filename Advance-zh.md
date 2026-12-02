@@ -1,4 +1,5 @@
 
+- [教具初始化回调](#教具初始化回调)
 - [入房埋点与动态 PPT 配置](#入房埋点与动态-ppt-配置)
 - [确认白板比例](#确认白板比例)
 - [插入多媒体内容](#插入多媒体内容)
@@ -13,7 +14,6 @@
   - [自定义工具栏](#自定义工具栏)
   - [跟随Pencil行为](#跟随pencil行为)
 - [使用YYKit](#使用yykit)
-- [教具初始化回调](#教具初始化回调)
 
 ## 教具初始化回调
 
@@ -39,7 +39,7 @@ func onApplianceInitLoadingChange(_ event: WhiteApplianceInitLoadingChangeEvent)
 
 代理弱引用业务 delegate，业务需持有它（如上例由页面控制器自身实现）。`commonDelegate = nil` 移除观察者。不要直接替换 `whiteSDK` 的 common callback delegate，否则会绕过 Fastboard 内部处理。
 
-同一个 `sdkSetupFail` 会同时到达 Fastboard 内部处理与业务 delegate：内部失败状态、待完成入房回调和 FastRoomDelegate 错误通知继续执行。教具初始化的 `status="error"` 由业务处理提示和重新打开入口，本次未新增自动重入房。
+Fastboard 处理 `sdkSetupFail` 时会更新内部失败状态，完成待处理的入房回调，并通知 `FastRoomDelegate`。业务 delegate 也能收到该事件。收到教具初始化的 `status="error"` 后，由宿主显示失败提示并提供重新打开白板的入口。
 
 网络 `connected` 与教具初始化完成是两个事件。`timeout` 是过程状态；主 View 自动恢复耗尽后才发 `loading=false, phase="ready", status="error"`。重试次数配置为 0 时，首次初始化失败后发该错误，仍会先等待首次初始化。事件没有 viewId、错误码或次数。直接使用 WhiteSDK 时，向其初始化方法传入同一协议的 delegate 即可。
 

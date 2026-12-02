@@ -1,5 +1,6 @@
 [中文](Advance-zh.md)
 
+- [Appliance Plugin initialization callbacks](#appliance-plugin-initialization-callbacks)
 - [Room initialization and Slide options](#room-initialization-and-slide-options)
 - [Confirm whiteboard ratio](#confirm-whiteboard-ratio)
 - [Inserting multimedia content](#inserting-multimedia-content)
@@ -14,6 +15,30 @@
   - [Customized overlay](#customized-overlay)
   - [Follow ApplePencil preferred behavior](#follow-applepencil-preferred-behavior)
 - [Using YYKit](#using-yykit)
+
+## Appliance Plugin initialization callbacks
+
+Assign a `WhiteCommonCallbackDelegate` to `fastRoom.commonDelegate` before calling `joinRoom()`. Fastboard forwards the native `WhiteApplianceInitLoadingChangeEvent` through `onApplianceInitLoadingChange(_:)`. Keep a strong reference to the delegate. Set `commonDelegate` to `nil` to remove it.
+
+```swift
+fastRoom.commonDelegate = self
+fastRoom.joinRoom()
+
+func onApplianceInitLoadingChange(_ event: WhiteApplianceInitLoadingChangeEvent) {
+    DispatchQueue.main.async {
+        guard !event.loading, event.phase == "ready" else { return }
+        if event.status == "error" {
+            // Show an error and let the user reopen the whiteboard.
+        } else if event.status == "success" {
+            // Dismiss the initialization indicator.
+        }
+    }
+}
+```
+
+The room can become connected while the Appliance Plugin is still initializing. Treat `timeout` as an intermediate status. When the main view exhausts its recovery attempts, the event reports `loading=false`, `phase="ready"`, and `status="error"`. With zero recovery attempts, the first initialization still runs and a failure produces the terminal event.
+
+Use `FastRoom.commonDelegate` to keep Fastboard's internal SDK error handling active. When integrating `WhiteSDK` directly, pass your delegate to the SDK initializer. [Swift Example](./Example/Fastboard/ViewController.swift)
 
 ## Room initialization and Slide options
 

@@ -48,6 +48,8 @@ class ViewController: UIViewController {
     var enableAppliancePlugin = true
     private let demoUID = "fastboard-ios-" + UUID().uuidString
     private var reloadingFastboard = false
+    private let leftGuide = UILayoutGuide()
+    private let rightGuide = UILayoutGuide()
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
@@ -58,15 +60,25 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupViews()
-        setupCustomApps()
-    }
-    
-    func setupViews() {
         view.backgroundColor = .gray
-        setupFastboard()
+        view.addLayoutGuide(leftGuide)
+        view.addLayoutGuide(rightGuide)
+        leftGuide.snp.makeConstraints { make in
+            make.left.top.bottom.equalToSuperview()
+        }
+        rightGuide.snp.makeConstraints { make in
+            make.right.top.bottom.equalToSuperview()
+            make.width.equalTo(leftGuide)
+            make.width.greaterThanOrEqualTo(0)
+        }
+        setupViews()
+    }
+
+    func setupViews(overlay: FastRoomOverlay? = nil) {
+        setupFastboard(custom: overlay)
         setupBottomTools()
         setupMediaTools()
+        setupCustomApps()
     }
     
     func setupCustomApps() {
@@ -107,18 +119,8 @@ class ViewController: UIViewController {
         let fastRoomView = fastRoom.view
         view.autoresizesSubviews = true
         view.addSubview(fastRoomView)
-        let leftGuide = UILayoutGuide()
-        let rightGuide = UILayoutGuide()
-        view.addLayoutGuide(leftGuide)
-        view.addLayoutGuide(rightGuide)
-        leftGuide.snp.makeConstraints { make in
-            make.left.top.bottom.equalToSuperview()
-        }
         rightGuide.snp.makeConstraints { make in
-            make.right.top.bottom.equalToSuperview()
             make.left.equalTo(fastRoomView.snp.right)
-            make.width.equalTo(leftGuide)
-            make.width.greaterThanOrEqualTo(0)
         }
         fastRoomView.snp.makeConstraints { make in
             make.left.equalTo(leftGuide.snp.right)
@@ -189,10 +191,10 @@ class ViewController: UIViewController {
             guard let self = self else { return }
             self.reloadingFastboard = false
             guard self.view.window != nil else { return }
-            self.fastRoom.view.removeFromSuperview()
+            self.mediaControlView.removeFromSuperview()
             self.exampleControlView.removeFromSuperview()
-            self.setupFastboard(custom: overlay)
-            self.setupBottomTools()
+            self.fastRoom.view.removeFromSuperview()
+            self.setupViews(overlay: overlay)
         }
     }
     
@@ -594,7 +596,8 @@ class ViewController: UIViewController {
     }
     
     lazy var mediaControlView = ExampleControlView(items: [
-        .init(title: "Insert Presentation", status: nil, clickBlock: { [unowned self] _ in
+        .init(title: "Insert Presentation", status: nil, clickBlock: { [weak self] _ in
+            guard let self = self else { return }
             self.fastRoom.insertPresentation(self.presentationExamplePages(), title: "Presentation 示例")
         }),
         .init(title: NSLocalizedString("Insert Mock PPTX", comment: ""), status: nil, clickBlock: { [unowned self] _ in
@@ -642,7 +645,7 @@ class ViewController: UIViewController {
 
 extension ViewController: WhiteCommonCallbackDelegate, WhiteSlideDelegate {
     func onApplianceInitLoadingChange(_ event: WhiteApplianceInitLoadingChangeEvent) {
-        NSLog("[FastboardDemo] appliance init loading=%d phase=%@ status=%@", event.loading, event.phase, event.status)
+        print("[FastboardDemo] appliance init loading=\(event.loading) phase=\(event.phase) status=\(event.status)")
     }
 
     func onRoomInitializationProgress(_ event: WhiteRoomInitializationProgressEvent) {
