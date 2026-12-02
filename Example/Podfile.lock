@@ -1,7 +1,7 @@
 PODS:
-  - Fastboard (1.4.6):
-    - Fastboard/core (= 1.4.6)
-  - Fastboard/core (1.4.6):
+  - Fastboard (1.4.7):
+    - Fastboard/core (= 1.4.7)
+  - Fastboard/core (1.4.7):
     - Whiteboard (= 2.16.152)
   - Masonry (1.1.0)
   - NTLBridge (4.0.0)
@@ -34,7 +34,7 @@ EXTERNAL SOURCES:
     :path: "../"
 
 SPEC CHECKSUMS:
-  Fastboard: ec9bb4032c54861d489ff987997c52202826d6cb
+  Fastboard: a2c7d2357ec311447925b0c1ce157f763605307e
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   NTLBridge: b90c5bd836f221ee9eee0ea04518f50882b2d6d9
   SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25

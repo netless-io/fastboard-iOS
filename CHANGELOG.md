@@ -1,5 +1,11 @@
 # ChangeLog
 
+## [1.4.7] - 2026-12-02
+- 更新 Whiteboard iOS 依赖到 2.16.152。
+- 新增 EU 法兰克福区域，保留旧伦敦区域的枚举值和映射。
+- 补齐房间初始化和预加载回调，添加教具白板与标准白板示例。
+- 修复 iOS 12 进入示例房间时的黑屏，以及重建房间后的工具栏绑定。
+
 ## [1.4.6] - 2026-09-28
 - 更新 `Whiteboard` 依赖到正式版 2.16.145，对齐 CocoaPods 与 Swift Package Manager。
 - 新增 Presentation 静态课件、App 聚焦及结构化文档分页 API；原静态文档 API 继续使用 DocsViewer。
