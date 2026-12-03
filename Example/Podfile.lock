@@ -1,16 +1,16 @@
 PODS:
-  - Fastboard (1.4.7):
-    - Fastboard/core (= 1.4.7)
-  - Fastboard/core (1.4.7):
-    - Whiteboard (= 2.16.152)
+  - Fastboard (1.4.8):
+    - Fastboard/core (= 1.4.8)
+  - Fastboard/core (1.4.8):
+    - Whiteboard (= 2.16.153)
   - Masonry (1.1.0)
   - NTLBridge (4.0.0)
   - SnapKit (5.6.0)
   - White_YYModel (1.0.7)
-  - Whiteboard (2.16.152):
-    - Whiteboard/Whiteboard-Basic (= 2.16.152)
-  - Whiteboard/Resource (2.16.152)
-  - Whiteboard/Whiteboard-Basic (2.16.152):
+  - Whiteboard (2.16.153):
+    - Whiteboard/Whiteboard-Basic (= 2.16.153)
+  - Whiteboard/Resource (2.16.153)
+  - Whiteboard/Whiteboard-Basic (2.16.153):
     - NTLBridge (~> 4.0.0)
     - White_YYModel
     - Whiteboard/Resource
@@ -19,7 +19,7 @@ DEPENDENCIES:
   - Fastboard (from `../`)
   - Masonry
   - SnapKit
-  - Whiteboard (= 2.16.152)
+  - Whiteboard (from `https://github.com/netless-io/Whiteboard-iOS.git`, tag `2.16.153`)
 
 SPEC REPOS:
   trunk:
@@ -27,20 +27,27 @@ SPEC REPOS:
     - NTLBridge
     - SnapKit
     - White_YYModel
-    - Whiteboard
 
 EXTERNAL SOURCES:
   Fastboard:
     :path: "../"
+  Whiteboard:
+    :git: https://github.com/netless-io/Whiteboard-iOS.git
+    :tag: 2.16.153
+
+CHECKOUT OPTIONS:
+  Whiteboard:
+    :git: https://github.com/netless-io/Whiteboard-iOS.git
+    :tag: 2.16.153
 
 SPEC CHECKSUMS:
-  Fastboard: a2c7d2357ec311447925b0c1ce157f763605307e
+  Fastboard: 381eba11975d1f7cdca5c0d14d3d841b152ce3e0
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   NTLBridge: b90c5bd836f221ee9eee0ea04518f50882b2d6d9
   SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25
   White_YYModel: 76d9165d5aa2eb7b730125ba6510044b0308e8c9
-  Whiteboard: 7fdeb2ca4ce26ca2d6937b0859ed68b5b4c15821
+  Whiteboard: 1a13a85559e1a7ec7bc7967362f3187f724a6c99
 
-PODFILE CHECKSUM: 6aa8289731d93978468e583cc155192441ceebf3
+PODFILE CHECKSUM: 1847f10aa9620b6d3cb35a4277ef9cd270fa319b
 
 COCOAPODS: 1.16.2
