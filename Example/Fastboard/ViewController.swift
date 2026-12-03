@@ -48,6 +48,17 @@ class ViewController: UIViewController {
     var enableAppliancePlugin = true
     private let demoUID = "fastboard-ios-" + UUID().uuidString
     private var reloadingFastboard = false
+    private var pressureGeneration: NSNumber?
+    private var queueRecovered = false
+    private let syncingLabel: UILabel = {
+        let label = UILabel()
+        label.text = "正在同步白板…"
+        label.textAlignment = .center
+        label.textColor = .white
+        label.backgroundColor = .darkGray
+        label.isHidden = true
+        return label
+    }()
     private let leftGuide = UILayoutGuide()
     private let rightGuide = UILayoutGuide()
 
@@ -115,10 +126,20 @@ class ViewController: UIViewController {
         let fastRoom = Fastboard.createFastRoom(withFastRoomConfig: config)
         fastRoom.delegate = self
         fastRoom.commonDelegate = self
+        fastRoom.roomDelegate = self
+        pressureGeneration = nil
+        queueRecovered = false
+        syncingLabel.isHidden = true
         fastRoom.setSlideDelegate(self)
         let fastRoomView = fastRoom.view
         view.autoresizesSubviews = true
         view.addSubview(fastRoomView)
+        fastRoomView.addSubview(syncingLabel)
+        syncingLabel.snp.remakeConstraints { make in
+            make.top.centerX.equalToSuperview()
+            make.width.equalTo(140)
+            make.height.equalTo(36)
+        }
         rightGuide.snp.makeConstraints { make in
             make.left.equalTo(fastRoomView.snp.right)
         }
@@ -662,6 +683,7 @@ extension ViewController: WhiteCommonCallbackDelegate, WhiteSlideDelegate {
 
 extension ViewController: FastRoomDelegate {
     func fastboardDidJoinRoomSuccess(_ fastboard: FastRoom, room: WhiteRoom) {
+        if self.fastRoom === fastboard { applyQueueInputState() }
         print(#function, room)
     }
     
@@ -675,5 +697,42 @@ extension ViewController: FastRoomDelegate {
     
     func fastboardDidOccurError(_ fastboard: FastRoom, error: FastRoomError) {
         print(#function, error.localizedDescription)
+    }
+}
+
+extension ViewController: WhiteRoomCallbackDelegate {
+    func onIllusionQueuePressure(_ event: WhiteIllusionQueuePressureEvent) {
+        switch event.status {
+        case "warning", "session-reset":
+            pressureGeneration = event.generation
+            queueRecovered = false
+        case "recovered" where pressureGeneration == event.generation:
+            queueRecovered = true
+        default:
+            return
+        }
+        applyQueueInputState()
+    }
+
+    func firePhaseChanged(_ phase: WhiteRoomPhase) {
+        if phase == .connected { applyQueueInputState() }
+    }
+
+    func fireRoomStateChanged(_ modifyState: WhiteRoomState!) {
+        if queueRecovered { applyQueueInputState() }
+    }
+
+    private func applyQueueInputState() {
+        guard pressureGeneration != nil else { return }
+        syncingLabel.isHidden = false
+        guard let room = fastRoom?.room else { return }
+        if queueRecovered, room.phase == .connected, room.isWritable {
+            room.disableDeviceInputs(false)
+            pressureGeneration = nil
+            queueRecovered = false
+            syncingLabel.isHidden = true
+        } else {
+            room.disableDeviceInputs(true)
+        }
     }
 }

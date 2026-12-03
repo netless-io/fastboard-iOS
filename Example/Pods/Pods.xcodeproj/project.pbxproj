@@ -33,7 +33,6 @@
 		0E1AFD74373D6E628D7AD6553F6C8502 /* NTLDSCallInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = ADA10C7C52420FD2A6C4AD3CE0903054 /* NTLDSCallInfo.m */; };
 		0F400950234FFBFC9B65982BAA2A64EC /* ConstraintPriorityTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 933E3E43B978648E7EEA0063DA47FDB6 /* ConstraintPriorityTarget.swift */; };
 		0F8A7E573D6E632FCD897D49589E48FB /* FastProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 1AB18E2CE2AEA4DAE9E2C0B248920414 /* FastProxy.m */; };
-		0FB571DA73396AF5AB480D59B5D68A4D /* vendor.1e0286ff.js in Resources */ = {isa = PBXBuildFile; fileRef = 34E5A80E2913C2031FBA9477357943BF /* vendor.1e0286ff.js */; };
 		11A3421D7221687554E81024F422D579 /* WhitePlayerConsts.h in Headers */ = {isa = PBXBuildFile; fileRef = 3FAE3344A39F04D94EEFB3BCC0271974 /* WhitePlayerConsts.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		11CD1AC15B770FB0C0775612145DB344 /* WhitePlayerEvent.h in Headers */ = {isa = PBXBuildFile; fileRef = 83B951D37A5B5EDEE3776BD0AE316142 /* WhitePlayerEvent.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		126B332A556A38227DF464E911392B70 /* UIImage+Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5826F96DD1999626BF2C09B2C9BD06 /* UIImage+Bundle.swift */; };
@@ -59,6 +58,7 @@
 		1F2FAE0023BF0A551D7B4B14762D9D99 /* NTLJSBUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 980B6A67A9A1B7D27AF573E2F0432988 /* NTLJSBUtil.m */; };
 		205E63496C18E7315D17D9A69BAC44B3 /* SyncedStore.h in Headers */ = {isa = PBXBuildFile; fileRef = 16E2B4EB88A168EB6A8E538F7010CB6F /* SyncedStore.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		214544F6AB871096683A01EB8DEFEDBC /* NTLDSCallInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = FFF6FDC646EF119795D1388AAF6C5A42 /* NTLDSCallInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		23D106C0A794AD95D736B4F5060B357B /* main.css in Resources */ = {isa = PBXBuildFile; fileRef = B762DDCFA093AB40B77B704F71B45B58 /* main.css */; };
 		257FA3D09D755B93949B6FE05A4653CE /* DelegateProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51A218228DDAAD1D89808676893F2D3 /* DelegateProxy.swift */; };
 		27DAD52E45CCD4F5D6671E4D7BA78A23 /* TraitCollection+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11C7A0026EB1E173B3CE87FAB49D7ED /* TraitCollection+Extension.swift */; };
 		27DE82E1FD0821F0229D21DE4D47F6BC /* FastRoom+Pencil.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC7264CD6B7AEF54ACE34DA759A970EB /* FastRoom+Pencil.swift */; };
@@ -83,7 +83,6 @@
 		379820CC33086C8810C71303C8F6BAF9 /* UIColor+NSNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C65110D5B7D48BD40216B65793F86D2 /* UIColor+NSNumber.swift */; };
 		37C2E6923AD8E81AA0A70826D65D3FA3 /* WhiteCombinePlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = FBB127041F1A8E9DA256C1E0C09FF25E /* WhiteCombinePlayer.m */; };
 		387FE70D7D98BB0CC9F5492546B9A2B5 /* WhiteSDK+Private.h in Headers */ = {isa = PBXBuildFile; fileRef = A7AC4F03968B269982F045334B740408 /* WhiteSDK+Private.h */; settings = {ATTRIBUTES = (Private, ); }; };
-		389F864C0A54FF62435CB633D4BCD268 /* main.css in Resources */ = {isa = PBXBuildFile; fileRef = 91A06147C154DA28F910772EA0E8291B /* main.css */; };
 		38C38A644C1564AAFAF38E9B3E291C8B /* FastRoomDefaultOperationType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A73763CB371713EEC12DF3D54725A48E /* FastRoomDefaultOperationType.swift */; };
 		38E6932A59C9ADF94E9783C243626576 /* WhiteWindowDocsEventOptions.m in Sources */ = {isa = PBXBuildFile; fileRef = 21E2FA46055BDCE07782019F4B5ABD87 /* WhiteWindowDocsEventOptions.m */; };
 		38FDC68435EB8C18A6870B32053548C8 /* ApplePencilDrawHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = B19FC1A52CECCF6F91EE0BA86AD8D00F /* ApplePencilDrawHandler.m */; };
@@ -92,7 +91,6 @@
 		3A909BE72761B94126D70F9E5EE95993 /* WhiteAppState.h in Headers */ = {isa = PBXBuildFile; fileRef = A27C812444346EA2C717BD30FA0BF594 /* WhiteAppState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3AA0B09AC0A3CD0B1A9B2D3CC6845525 /* WhiteProjectorPolling.m in Sources */ = {isa = PBXBuildFile; fileRef = 78334E1C912B60533F0943109E5FF5D4 /* WhiteProjectorPolling.m */; };
 		3B57B281F85DCE9A0626EC06E61C0588 /* View+MASAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = B8DF2CD66F603FE3334734BDB5089B43 /* View+MASAdditions.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		3D3A9EFD0F61FC2EB7D4B557B3CB14E6 /* netless.4fffe9cb.js in Resources */ = {isa = PBXBuildFile; fileRef = E2F09C439683840F9D3A9BD97A0C5712 /* netless.4fffe9cb.js */; };
 		3DF033A62514A0BB7D382B5A609790BD /* FastRoomOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EE76F7750A0A0AA16315686ADB32A1 /* FastRoomOverlay.swift */; };
 		3F34FA5618A7BF4D3A011005FFB3A8BD /* WhiteCameraBound.m in Sources */ = {isa = PBXBuildFile; fileRef = DFA23270F19F59431554CA67FC22BE6B /* WhiteCameraBound.m */; };
 		3FBC6E1673B75BD147B3953173B25136 /* WhiteMemberInformation.h in Headers */ = {isa = PBXBuildFile; fileRef = 829CA6B4C333D21259BCB1C5CD4A9247 /* WhiteMemberInformation.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -122,9 +120,7 @@
 		523AF04B726E1996CFC31A9A7DFD0E79 /* Debugging.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47BFD85204CA69589D9FC89A7465E2A /* Debugging.swift */; };
 		52DBBA085B6D2BD36FA2B3399F9190CB /* Whiteboard-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = D0144FCBA0C407D7FA5320902B302B9D /* Whiteboard-dummy.m */; };
 		5333A1EB0180CF9E413F92C3A1807EAB /* WhiteConversionInfoV5.m in Sources */ = {isa = PBXBuildFile; fileRef = B7C171A16957CE778AF0C4C4BF1C555C /* WhiteConversionInfoV5.m */; };
-		534E0648C66902702BCE9483D5B72EBB /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 1476C03C1C312D7ED2C28D78CD4B69A6 /* index.html */; };
 		53D6278944129CF846C287085FEA166C /* MASUtilities.h in Headers */ = {isa = PBXBuildFile; fileRef = A2B632D2C886CD548D3ED5F489BE5FFA /* MASUtilities.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		543D1053F9F302049A0DB3BB2CFF83C4 /* runtime.1e15a306.js in Resources */ = {isa = PBXBuildFile; fileRef = ABEE76E48B4D9970B5B0DB263D77B5D5 /* runtime.1e15a306.js */; };
 		5447A38884A987971AD0067429C0132E /* BridgeCallRecorder.h in Headers */ = {isa = PBXBuildFile; fileRef = 544B4572264949DF4EDAA5A1F15C99B7 /* BridgeCallRecorder.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		54C21C908969A70E8E6A83AA9F69B20C /* FastRoomOperationItem+NeedColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BAE7A6F124F4DD26F2EF2E312C1847C /* FastRoomOperationItem+NeedColor.swift */; };
 		554C3458B1FD6C1637775D0FCF06AF02 /* WhiteConsts.m in Sources */ = {isa = PBXBuildFile; fileRef = 8B5FA9D27FC20D6590AC314CD4534E21 /* WhiteConsts.m */; };
@@ -134,26 +130,29 @@
 		59388A2843152D184AC3BEA3BF3EBA40 /* WhiteMemberState.m in Sources */ = {isa = PBXBuildFile; fileRef = 0C7F46E81E1D063F5F20B26DF39D54FB /* WhiteMemberState.m */; };
 		5A1BBE6EE14CD906AD305C84DB7B7F40 /* WhiteSceneState.h in Headers */ = {isa = PBXBuildFile; fileRef = 655CE9B4D1DB0261D0E54F7059679441 /* WhiteSceneState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5C4AADB7F4C83EF6D0D66B027A561BD6 /* WhiteEvent.m in Sources */ = {isa = PBXBuildFile; fileRef = 0F82EAC49426C38FABA34812B65F067A /* WhiteEvent.m */; };
+		5D63449428BD7DBECEE4AB3BCE3B520E /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = F5F140D95A9A193A9CBB13067BFF00A2 /* index.html */; };
 		5EA8C39BCC3F2127FFD2296604E2BE4F /* WhiteCameraState.m in Sources */ = {isa = PBXBuildFile; fileRef = 86A6DA724CBFC9F54F5EBE47BA73AC3E /* WhiteCameraState.m */; };
-		5FF129D75EF929DCD9E171342635597B /* video.7dc72248.js in Resources */ = {isa = PBXBuildFile; fileRef = 1CDA1C3926D56CDAD4D598308B5C4A4C /* video.7dc72248.js */; };
 		60893A21AC969B681379C80C0C67892D /* WhiteRectangleConfig.h in Headers */ = {isa = PBXBuildFile; fileRef = 4000D03D57DCBA913402BC0C162DF44A /* WhiteRectangleConfig.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		615C5330DA4C8B5586335A7CA3B2B2E2 /* vendor.css in Resources */ = {isa = PBXBuildFile; fileRef = 394C0ECE2E3ADD2D294678F4F0034826 /* vendor.css */; };
 		618D06321613F4883287624C4F1AFA1E /* FastRoomPanelItemButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6C0B69101730BAA49ACD5F7E372D168 /* FastRoomPanelItemButton.swift */; };
 		62AD504CC3DC965A16A69713B38476BA /* WhiteSlideAppParams.h in Headers */ = {isa = PBXBuildFile; fileRef = 75ED73628FB766136D75EC7921E06267 /* WhiteSlideAppParams.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		62D96BDF63B99EADE3B50F38D7D684D3 /* URLRequestPolling.h in Headers */ = {isa = PBXBuildFile; fileRef = 2100089B3C173CE6E60E8E3C74F946E2 /* URLRequestPolling.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		66023FB812435CA276D2AC8F05D598AF /* WhitePlayerConfig.h in Headers */ = {isa = PBXBuildFile; fileRef = 9E9B31F416A54A48B988E6048C9148FD /* WhitePlayerConfig.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		667EB1A9EE361AE4F1277CD8B3E8522E /* vendor.css in Resources */ = {isa = PBXBuildFile; fileRef = EF5ECF132D7D256E78E8F6414FA5C0C0 /* vendor.css */; };
 		68A9F2E9607DDE6A94B1C2F9B1A43B7C /* MASViewConstraint.m in Sources */ = {isa = PBXBuildFile; fileRef = 0A3D1715BB311217723165BA89E341C3 /* MASViewConstraint.m */; };
 		69547F8AEF766899980340A66078FAA8 /* WhiteUnifiedPageState.h in Headers */ = {isa = PBXBuildFile; fileRef = CC03B2380F941A85161CBD1196EB78D7 /* WhiteUnifiedPageState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		69B5BF4F6DD7869F61F3DF5005D3F895 /* WhiteRoomConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 48698065744D380C3ACDB0A970AA0686 /* WhiteRoomConfig.m */; };
-		69E896E273D2042139035BDD4BABADF9 /* netless.css in Resources */ = {isa = PBXBuildFile; fileRef = 89937EACBFC5C18D8F84447C93700267 /* netless.css */; };
 		6A812F54A1FF0A470B4256D825C1FDF3 /* Masonry.h in Headers */ = {isa = PBXBuildFile; fileRef = 06C89569C1531B1D6436EC6A81A219E9 /* Masonry.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6C0AC6B5876A198FE7129F165D74F975 /* adc4096 in Resources */ = {isa = PBXBuildFile; fileRef = 56D792AB653E958C50F2BAEB19D652A9 /* adc4096 */; };
 		6DAAD3A2DF344CBE8854973E8B030502 /* UIImage+ColorItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF8E87AE82F159A95C5D2A3D2BA390D /* UIImage+ColorItem.swift */; };
 		6DF51CEBBE9AD5AF355E74A1B7AF6B4A /* WhiteCameraConfig.h in Headers */ = {isa = PBXBuildFile; fileRef = 04E79A3C555C38D8BE776B10A85085B7 /* WhiteCameraConfig.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		6ECF83BF5B4490774F8A2A425DD00878 /* WhiteSliderView.h in Headers */ = {isa = PBXBuildFile; fileRef = 33330AF264B552AC406E4A49785A5E48 /* WhiteSliderView.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		72FFAC9587D9B6E61B3ACCEF5A0C0633 /* vendor.1e0286ff.js in Resources */ = {isa = PBXBuildFile; fileRef = 8BBAFB1AB7B2EDC1181D9B42A898BD13 /* vendor.1e0286ff.js */; };
+		74C70960FFCD377088697BE74F4A1A49 /* video.7dc72248.js in Resources */ = {isa = PBXBuildFile; fileRef = 9AB30902A5385AFB1CA4408AA89CF780 /* video.7dc72248.js */; };
 		7592D4B0604A96F8CED1A4ADDFEBC986 /* WhiteAudioPcmDataDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 3DF71E34C6FE103EEF4A3F2DC634FEC2 /* WhiteAudioPcmDataDelegate.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		759FFD7F6AD3BDDAADAFAC702FC18C00 /* White_YYModel.h in Headers */ = {isa = PBXBuildFile; fileRef = 7A194718482A4A37C453EA590819F561 /* White_YYModel.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		760DFBAC0CB5C22ABDC8C70C53C5081B /* ConstraintMakerFinalizable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDA5A9059C3A5181B113984691A6726 /* ConstraintMakerFinalizable.swift */; };
 		764EC73A8367B30EDC9C9CA0C9FC9F7E /* ConstraintLayoutGuide+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C7AF2AEFA788290F02166248BDE5B46 /* ConstraintLayoutGuide+Extensions.swift */; };
+		772D98566499BF4627D8C7D2F900FD63 /* appliance-worker-full-source.00fa07a3.js in Resources */ = {isa = PBXBuildFile; fileRef = 80A0631885C5655537C1F616977166C7 /* appliance-worker-full-source.00fa07a3.js */; };
 		775D7366A4572FE8C84EBB6C8FDBAD9C /* FastRoomDefaultOperationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217351AF6CFA44AB2FA7353B36642624 /* FastRoomDefaultOperationItem.swift */; };
 		77C834338A3B4BC287E8F069BE691F7F /* WhiteRoomState.h in Headers */ = {isa = PBXBuildFile; fileRef = 330C61E9F5E3B3185BBB2F6D01DA886E /* WhiteRoomState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7842AFADB728A1648A50715AAD71FC84 /* MASLayoutConstraint.m in Sources */ = {isa = PBXBuildFile; fileRef = 733BE97DD26658FE4EF87060E2F5D4D2 /* MASLayoutConstraint.m */; };
@@ -176,7 +175,6 @@
 		81516CE2C40339E1F0F8DFE0D8FD96A1 /* MASViewAttribute.m in Sources */ = {isa = PBXBuildFile; fileRef = 4724067410094CEBEE84C6E28CBE5FBC /* MASViewAttribute.m */; };
 		81A7972935DDCA22E6F6EFE44879FE27 /* WhiteAppState.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E97CAA028746E493CE09BD9183E2C4 /* WhiteAppState.m */; };
 		8222F0D53854494332932EADE0CDDCFB /* WhiteCameraState.h in Headers */ = {isa = PBXBuildFile; fileRef = 89460B1DE143E2590E2CB978897D39A4 /* WhiteCameraState.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		824A2879B9FBB98128BBD1B494C43B08 /* appliance-worker-sub-source.31d1916e.js in Resources */ = {isa = PBXBuildFile; fileRef = F65DA5C99B6BE85D77C70A8C429C3BC8 /* appliance-worker-sub-source.31d1916e.js */; };
 		83B35ADD8FC130D35E1083A0699C87D6 /* FastProxy.h in Headers */ = {isa = PBXBuildFile; fileRef = F0948C1681C8368D53EB2B05D455B7A5 /* FastProxy.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		84FDAF19E70DF9C904D8FDCF7B6FED86 /* WhiteSdkConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 5BC4A40A01C60CAEACA0463C5EC105DF /* WhiteSdkConfiguration.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		84FDF5D7EFAEACDA2252BD638B50CD12 /* WhiteBoardView+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F68399B4917B1398AE54F9205573E4 /* WhiteBoardView+Theme.swift */; };
@@ -225,18 +223,20 @@
 		A302608F73DE708B2432AB35F70FA084 /* WhiteWebViewInjection.m in Sources */ = {isa = PBXBuildFile; fileRef = 2B0A8CBADBA726927258C8FC61394A16 /* WhiteWebViewInjection.m */; };
 		A30523518B8F15BCA5A1AD672330E905 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		A3AEC4FB9670AC61C137D9BC0F8273F5 /* WhiteRoomMember.m in Sources */ = {isa = PBXBuildFile; fileRef = 81498288D81A6CC0804B45BCAD2F80BB /* WhiteRoomMember.m */; };
+		A5F08E5EF374704E7445B0E75D7CB910 /* bridge-source.txt in Resources */ = {isa = PBXBuildFile; fileRef = B518295E6D48FE4D306BA0D104F3D132 /* bridge-source.txt */; };
 		A6DF74FEBA30A7674526296CDB4CA98A /* WhitePptPage.h in Headers */ = {isa = PBXBuildFile; fileRef = BCBB14DD16EA874CDF583F6EC81A12ED /* WhitePptPage.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A787CA9E272F10B11E6454270235512F /* UIColor+Convince.swift in Sources */ = {isa = PBXBuildFile; fileRef = C790BC48ADFDBAC09F7B0B3165AF146C /* UIColor+Convince.swift */; };
 		A90B50AD854C8067A79FEC9D3C5515C0 /* WhiteCallBridgeCommand.h in Headers */ = {isa = PBXBuildFile; fileRef = 483B129D3235BD8BB73DE23CA65AC064 /* WhiteCallBridgeCommand.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		AB0279CB41B2B65DCAB3D3CEE47A7389 /* appliance-worker-full-source.00fa07a3.js in Resources */ = {isa = PBXBuildFile; fileRef = 42245FD1F9D6630776937DD1EC018478 /* appliance-worker-full-source.00fa07a3.js */; };
 		AB7B75396EA6A1CBB04518A9B9ADD785 /* WhiteUnifiedPageState.m in Sources */ = {isa = PBXBuildFile; fileRef = 78976E3145090C3E8BCC83B07E5A9BF2 /* WhiteUnifiedPageState.m */; };
 		AD24DC05E236853C29661E6E0E57FDE0 /* WhiteRectangleConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = EA1372128194FEEC22CE0CF2F9E1E16F /* WhiteRectangleConfig.m */; };
+		AD58D899C79BCDA66BB2B49B69CB33E3 /* netless.css in Resources */ = {isa = PBXBuildFile; fileRef = 88F6DBF0A875430D825AD85186FCB7D0 /* netless.css */; };
 		ADEFAE997CA363D5D67ED180F20A1B56 /* ConstraintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4B6C0F158B049BE275C7709F7FF12E /* ConstraintView.swift */; };
 		AED9B641DA7E7394DE491790D82A023D /* WhiteConverter.m in Sources */ = {isa = PBXBuildFile; fileRef = A538D4DC5F807CBB7333E628632F3B22 /* WhiteConverter.m */; };
 		AF6C156BF487FEA2CEEF5406D5B94ECA /* WhiteDisplayer.m in Sources */ = {isa = PBXBuildFile; fileRef = D5AA621816466A78D5F90EEB40A36159 /* WhiteDisplayer.m */; };
 		AFE21784766DF2CCB56439D08C7C9A06 /* ApplePencilDrawHandler.h in Headers */ = {isa = PBXBuildFile; fileRef = 22B3E0A9608495CEC37D77EDFD2BE217 /* ApplePencilDrawHandler.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		B07C2393B8ACCC150121FD39C28C8117 /* White_YYClassInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = BB77572B0DEF2D5D9FA0845BCA3DBD19 /* White_YYClassInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		B08F822C608551E88A3CCDE88995636D /* WhiteProjectorStaticImageInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 73BF37995FC429DE947483F253EA55FF /* WhiteProjectorStaticImageInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B1B71239F1CE5E1138E38A7E9D32ECE2 /* appliance-worker-sub-source.31d1916e.js in Resources */ = {isa = PBXBuildFile; fileRef = 6EF6416B52FD9BD1B446D77EC8DF30BE /* appliance-worker-sub-source.31d1916e.js */; };
 		B1BFF41CBD8D0F2AD668BC05E68B4118 /* Appearancemanager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00488EF0C6663BAB74D279FDC0B30CDF /* Appearancemanager.swift */; };
 		B348B4583DF71160FF37168C1973A778 /* Constraint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A2F90372953DBA985A75646E57262C /* Constraint.swift */; };
 		B3E6635900D6A1E1FACD146012318E40 /* WhiteConversionInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E6D7DA5AC002A82F04166E225DD6B5 /* WhiteConversionInfo.m */; };
@@ -250,17 +250,18 @@
 		BA7739A86CBC2A0AAC4AF39A3FA72ED1 /* WhiteDisplayer+Private.h in Headers */ = {isa = PBXBuildFile; fileRef = 851599D4C1170B34D3142EBF9F612371 /* WhiteDisplayer+Private.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		BB8D996BCD7619593B0409F7125EFFCE /* WhiteConverterV5.h in Headers */ = {isa = PBXBuildFile; fileRef = 95758C556B7BCDEAE008F6B7684967A8 /* WhiteConverterV5.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		BB8F1139B4C2CEDD77293E3706EB209E /* Icons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D87F8E39380F6CC912E51CA5298D593A /* Icons.xcassets */; };
-		BBFDD5C493EA5E19EA91D3F1B14D9639 /* 94e1dea in Resources */ = {isa = PBXBuildFile; fileRef = CEE352BEB82BD642CB39EF2A203C331E /* 94e1dea */; };
 		BC907C7F2597B4C3767E78E18296F0B5 /* SyncedStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 8845DFBADBC015CFE81E6FE8F6D2E331 /* SyncedStore.m */; };
 		BCA2DAD18ADEA5FF254B104A4DB0E9C7 /* RegularFastRoomOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085F91F6615C29828A60C5DB23C32A18 /* RegularFastRoomOverlay.swift */; };
 		BD15C2F3F2370C3B3752234E69F7D002 /* WhitePageState.h in Headers */ = {isa = PBXBuildFile; fileRef = 61B2E1B6ED429D7779DFAEF85FE5915D /* WhitePageState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		C06A35642B30D383881EE092E385FB04 /* FastRoom+Documents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 688AEA5D20D8B06F1DFC61616FB820A8 /* FastRoom+Documents.swift */; };
 		C080CEB67AF68004A94439C4AA5DAAE8 /* ConstraintPriority.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6C659E3895F816CD0B221A929C0FAE /* ConstraintPriority.swift */; };
+		C0C8A8A2E972A1B4DF91699F731030DA /* web-sdk.1c9e597a.js in Resources */ = {isa = PBXBuildFile; fileRef = 6571BDD55EE9DAD6A9D4DC7F004EC5F3 /* web-sdk.1c9e597a.js */; };
 		C29021B3EE37E11C1C9918A98845B9FA /* ConstraintMakerPrioritizable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77CF65B40203D87441E4099E6818959D /* ConstraintMakerPrioritizable.swift */; };
 		C367581BDF454A47867DF2AF927A781E /* Fastboard-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 65B06298D0E5002585B49C04EB83750C /* Fastboard-dummy.m */; };
 		C37775147CC55C02E72B07F2A966F28E /* WhiteObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 45A69ED01A67A04D0BA6CA93DD7DA3D3 /* WhiteObject.m */; };
 		C596F3542247506780BEF8BC9C6F23A2 /* WhiteboardResourceLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 2E3B4DF80D30A4F263621FE0E90BEDED /* WhiteboardResourceLoader.m */; };
 		C5CDC78ABB7E3712776D8E8766AF75E1 /* View+MASAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A252917465A8117DCBB33F9936E8A9C /* View+MASAdditions.m */; };
+		C630546A7D8C10636879AE74B3A496DA /* netless.4fffe9cb.js in Resources */ = {isa = PBXBuildFile; fileRef = B647279A081D17A376FB284A03ED8DAD /* netless.4fffe9cb.js */; };
 		C79A32F6FC40251D34F4B7FD303AD2B3 /* WhiteMemberState.h in Headers */ = {isa = PBXBuildFile; fileRef = 5879D2368BDD65CBE8D7EE4C9D71BD62 /* WhiteMemberState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		C7B471EBDFDDA1245B3780D792156C8B /* FastRoomOperationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0E0F877FC84AB2E164E3EB78964B5C /* FastRoomOperationItem.swift */; };
 		C85591CEAC74775A445FAA174340739B /* FastRoom+Apps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104D37D9DAB9AFF3C755686E3BE9C32F /* FastRoom+Apps.swift */; };
@@ -281,6 +282,7 @@
 		D5FB92D3E3B550B3BD7408214E4E8967 /* WhiteAppParam.h in Headers */ = {isa = PBXBuildFile; fileRef = BA4BF0003C88580645DE1DA2A5389222 /* WhiteAppParam.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D6E94B6D1629146FF5EFFB9EA01FB7AE /* ConstraintAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1105CB0BFB569A293B174CCE4465F0 /* ConstraintAttributes.swift */; };
 		D71F10B4C8C7BAD2C6C363243E978288 /* MASConstraint.m in Sources */ = {isa = PBXBuildFile; fileRef = A3E1C4A32B59A536ECFE14248D561D86 /* MASConstraint.m */; };
+		D720A9780865EA1850E507D9288DD87D /* runtime.1e15a306.js in Resources */ = {isa = PBXBuildFile; fileRef = 5F53947156A27CE085710286EF3A872B /* runtime.1e15a306.js */; };
 		D73492B9EC92C6304A33F2464B413E2E /* WhiteMemberInformation.m in Sources */ = {isa = PBXBuildFile; fileRef = BC8F22CD8870F3F53B7A3AEBC348B255 /* WhiteMemberInformation.m */; };
 		D88B9C791BE84ADCB416BBE480D826DD /* NTLBridge-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = A4D31774F6056DFC44583B4F8F23B16D /* NTLBridge-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D956237F3BCAB8BF0E21FD0862B232DF /* NTLBridge-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A8A65C0A11AE06782F2D6B22D3B5795 /* NTLBridge-dummy.m */; };
@@ -292,8 +294,8 @@
 		DF1DE19F1C5D4256BE192A8C0A783470 /* White_YYModel-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 96E2A6F4A0158429CCE98C45E34B4F9E /* White_YYModel-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		E0204B810111A6E91C3127648E22C2E6 /* WhiteWindowDocsEventOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 65D2D32B77C6E54F870E8DB578E91BFB /* WhiteWindowDocsEventOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		E08CE042EF41DFD14891DB0215271116 /* WhiteAudioPcmDataDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 5D763ED360CA8CA8C4A40C7D27020AA6 /* WhiteAudioPcmDataDelegate.m */; };
+		E163F37A6064B1EBC9DC37DE0C5FA78B /* main.ad803fb2.js in Resources */ = {isa = PBXBuildFile; fileRef = 952047DCA023EEEF8793CA6488E01180 /* main.ad803fb2.js */; };
 		E1C423B6CC3EA35A516FCB33CE2C2E92 /* WhitePlayerEvent.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DE04F25DA0195FC95944AD4A39E027B /* WhitePlayerEvent.m */; };
-		E252EA190621F9B3B036ABA9C45BA5B0 /* web-sdk.1c9e597a.js in Resources */ = {isa = PBXBuildFile; fileRef = 241AF057881BC7922B98A1C1C40DFD34 /* web-sdk.1c9e597a.js */; };
 		E2A7FEADC042CE4143F7F8994FC3478C /* ViewController+MASAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = EB802D729E76B3BB99C92D7CBAD63C3A /* ViewController+MASAdditions.m */; };
 		E366DDAB7066B307D0348B6E8EF698DF /* WhiteWebViewInjection.h in Headers */ = {isa = PBXBuildFile; fileRef = 656BFECF4F3B6E88E8F78395C2484C03 /* WhiteWebViewInjection.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		E3AB50FBB427CDBF6FE71700EAD623E3 /* NTLDWKWebView.m in Sources */ = {isa = PBXBuildFile; fileRef = 46B67194F869543256F5E13EC5BBFE5B /* NTLDWKWebView.m */; };
@@ -308,7 +310,6 @@
 		EC806D27A4CBDEDD0471A94B78335D05 /* WhiteDisplayerState+Private.h in Headers */ = {isa = PBXBuildFile; fileRef = B286DC710DA0E764C93E1A4B2011BC90 /* WhiteDisplayerState+Private.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		EC98F3BAE0BB05FDDBE34F48585518FD /* TraitUpdateHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A8287BF984AB24322FECC7C713F5B1 /* TraitUpdateHandler.swift */; };
 		EDE51F3C9D64454995C9D9CD98BE819E /* WhiteSDK.h in Headers */ = {isa = PBXBuildFile; fileRef = B41FB3084539BB66D936D84EDC1E0D81 /* WhiteSDK.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		EE2883BCF4D2A78BBADA266AB2E6DCAC /* bridge-source.txt in Resources */ = {isa = PBXBuildFile; fileRef = B95BD0440D7850F29B9DA8C997A069A4 /* bridge-source.txt */; };
 		EE8BD0552E92ACA140C8DCCD769E2E91 /* Load.m in Sources */ = {isa = PBXBuildFile; fileRef = 3A8F967E85741D7765BFE1E12B22C4D3 /* Load.m */; };
 		EFC813D0BF2E04EB85D495EFED02EBE8 /* WhiteProjectorPolling.h in Headers */ = {isa = PBXBuildFile; fileRef = 5267923A08CF4D21A2C8A53A60E1ACCE /* WhiteProjectorPolling.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F21A3BF6FEFDE7EFC732AAA7DEF84E4F /* FastRoomDefaultTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5F3173BBD2A32DC28F6BAFFE43AD9A /* FastRoomDefaultTheme.swift */; };
@@ -321,7 +322,6 @@
 		F8C7E60E582B81B87DB3B6C04C203BE6 /* WhiteVideoView.h in Headers */ = {isa = PBXBuildFile; fileRef = 752EDB0C6077FD598DE4AEE23C99341D /* WhiteVideoView.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F951854161745E08D24CF9737B740C1C /* ConstraintRelation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE15B37B3C7D8FF67085CA303023C98 /* ConstraintRelation.swift */; };
 		F98E2A1824AAEA62E45C3B42DB380053 /* FastRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCE667BACB1DA104DAF9385BC4C27F3 /* FastRoom.swift */; };
-		F9F41AD630789D7B7D6B4B1DBBFB5B16 /* main.b11e67e7.js in Resources */ = {isa = PBXBuildFile; fileRef = C4941A09A1665CF501017B7EED6FE5E7 /* main.b11e67e7.js */; };
 		FB02A24D6ADF73344BF86841420AEF51 /* WhitePlayer.h in Headers */ = {isa = PBXBuildFile; fileRef = C2FEABBD9CC4B25F2E77A73C302E155D /* WhitePlayer.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FB7FF942C3D007045081FF81E6E4C252 /* WhitePlayer+Private.h in Headers */ = {isa = PBXBuildFile; fileRef = 668BF5CDC0D8D965C612ACAC7F53CD8E /* WhitePlayer+Private.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		FB8F90EBE2BDF760CEC7BD1313A28947 /* FastRoom+FastPanelControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = B94CD827EAEA03FE7819D52C3840721D /* FastRoom+FastPanelControl.swift */; };
@@ -471,7 +471,6 @@
 		131C03900B3DB3B9E9D312D73A5F9301 /* WhiteSlideDelegate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteSlideDelegate.m; path = Whiteboard/Classes/SDK/WhiteSlideDelegate.m; sourceTree = "<group>"; };
 		1349A971468D81087CFF2772B0CC237F /* WhitePlayerEvent+Private.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "WhitePlayerEvent+Private.h"; path = "Whiteboard/Classes/Replayer/WhitePlayerEvent+Private.h"; sourceTree = "<group>"; };
 		14337C3D799F087D32125937A50621FC /* WhiteConverter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteConverter.h; path = Whiteboard/Classes/Converter/V4/WhiteConverter.h; sourceTree = "<group>"; };
-		1476C03C1C312D7ED2C28D78CD4B69A6 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; name = index.html; path = Whiteboard/Resource/index.html; sourceTree = "<group>"; };
 		159EF2ED343B544C1DD0339A8995C42E /* ConstraintInsets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintInsets.swift; path = Sources/ConstraintInsets.swift; sourceTree = "<group>"; };
 		16B801DC99A54104C623AC5658A63CF1 /* Pods-OCExample-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-OCExample-acknowledgements.plist"; sourceTree = "<group>"; };
 		16E2B4EB88A168EB6A8E538F7010CB6F /* SyncedStore.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = SyncedStore.h; path = Whiteboard/Classes/Displayer/SyncedStore.h; sourceTree = "<group>"; };
@@ -483,7 +482,6 @@
 		1AB18E2CE2AEA4DAE9E2C0B248920414 /* FastProxy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = FastProxy.m; sourceTree = "<group>"; };
 		1BD136714DBED3761977459D626056EC /* WhiteImageInformation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteImageInformation.h; path = Whiteboard/Classes/Room/WhiteImageInformation.h; sourceTree = "<group>"; };
 		1CAA155CA92C2F87655CD546E6A35424 /* WhiteVideoView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteVideoView.m; path = Whiteboard/Classes/NativeReplayer/WhiteVideoView.m; sourceTree = "<group>"; };
-		1CDA1C3926D56CDAD4D598308B5C4A4C /* video.7dc72248.js */ = {isa = PBXFileReference; includeInIndex = 1; name = video.7dc72248.js; path = Whiteboard/Resource/video.7dc72248.js; sourceTree = "<group>"; };
 		1EA7C02A4ACB97D3CC2CB089A6518A09 /* FastUserPayload.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastUserPayload.swift; sourceTree = "<group>"; };
 		1FD6AAF8814C6987817FE360377A6C5D /* ConstraintMakerExtendable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerExtendable.swift; path = Sources/ConstraintMakerExtendable.swift; sourceTree = "<group>"; };
 		1FFED36A657123030ABB700256D73F15 /* Masonry */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Masonry; path = Masonry.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -492,7 +490,6 @@
 		217351AF6CFA44AB2FA7353B36642624 /* FastRoomDefaultOperationItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastRoomDefaultOperationItem.swift; sourceTree = "<group>"; };
 		21E2FA46055BDCE07782019F4B5ABD87 /* WhiteWindowDocsEventOptions.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteWindowDocsEventOptions.m; path = Whiteboard/Classes/Room/WhiteWindowDocsEventOptions.m; sourceTree = "<group>"; };
 		22B3E0A9608495CEC37D77EDFD2BE217 /* ApplePencilDrawHandler.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ApplePencilDrawHandler.h; path = Whiteboard/Classes/Room/ApplePencilDrawHandler.h; sourceTree = "<group>"; };
-		241AF057881BC7922B98A1C1C40DFD34 /* web-sdk.1c9e597a.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "web-sdk.1c9e597a.js"; path = "Whiteboard/Resource/web-sdk.1c9e597a.js"; sourceTree = "<group>"; };
 		266F0D0C44CA886207D37032321535C5 /* ConstraintInsetTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintInsetTarget.swift; path = Sources/ConstraintInsetTarget.swift; sourceTree = "<group>"; };
 		2853CBEF19D1B58F70CC3F7FD39C2442 /* README-zh.md */ = {isa = PBXFileReference; includeInIndex = 1; path = "README-zh.md"; sourceTree = "<group>"; };
 		285D3FD296D556F7B1D0A03994CC8C27 /* WhitePlayer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhitePlayer.m; path = Whiteboard/Classes/Replayer/WhitePlayer.m; sourceTree = "<group>"; };
@@ -517,19 +514,16 @@
 		33AA92AF3FF5679E961309D287160B3F /* WhiteEvent.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteEvent.h; path = Whiteboard/Classes/Object/WhiteEvent.h; sourceTree = "<group>"; };
 		33EB61718DC46D36E5E3E188F56BABE3 /* WhiteDisplayerState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteDisplayerState.h; path = Whiteboard/Classes/Displayer/WhiteDisplayerState.h; sourceTree = "<group>"; };
 		34AFE407B31E79B67C8261D3BEDAD01E /* SnapKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SnapKit.debug.xcconfig; sourceTree = "<group>"; };
-		34E5A80E2913C2031FBA9477357943BF /* vendor.1e0286ff.js */ = {isa = PBXFileReference; includeInIndex = 1; name = vendor.1e0286ff.js; path = Whiteboard/Resource/vendor.1e0286ff.js; sourceTree = "<group>"; };
 		350F7D89B6567E2CE8416EA72C590569 /* Fastboard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Fastboard.swift; sourceTree = "<group>"; };
 		37728C069547742F80FBEA812F367B2D /* WhiteAudioMixerBridge.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteAudioMixerBridge.m; path = Whiteboard/Classes/Displayer/WhiteAudioMixerBridge.m; sourceTree = "<group>"; };
 		384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		38AB17FF45F8661D24CD8206BE71AFB3 /* WhiteRegisterAppParams.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteRegisterAppParams.h; path = Whiteboard/Classes/SDK/WhiteRegisterAppParams.h; sourceTree = "<group>"; };
-		394C0ECE2E3ADD2D294678F4F0034826 /* vendor.css */ = {isa = PBXFileReference; includeInIndex = 1; name = vendor.css; path = Whiteboard/Resource/vendor.css; sourceTree = "<group>"; };
 		3A8F967E85741D7765BFE1E12B22C4D3 /* Load.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = Load.m; path = Fastboard/Classes/Load.m; sourceTree = "<group>"; };
 		3DE042A22D81AD6F083EE1AE3EAB2BAE /* WhiteScene.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteScene.m; path = Whiteboard/Classes/Object/WhiteScene.m; sourceTree = "<group>"; };
 		3DF71E34C6FE103EEF4A3F2DC634FEC2 /* WhiteAudioPcmDataDelegate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteAudioPcmDataDelegate.h; path = Whiteboard/Classes/Displayer/WhiteAudioPcmDataDelegate.h; sourceTree = "<group>"; };
 		3F2EE7F90C7BCBFC77F0088F01795309 /* Whiteboard.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Whiteboard.h; path = Whiteboard/Classes/Whiteboard.h; sourceTree = "<group>"; };
 		3FAE3344A39F04D94EEFB3BCC0271974 /* WhitePlayerConsts.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhitePlayerConsts.h; path = Whiteboard/Classes/Replayer/WhitePlayerConsts.h; sourceTree = "<group>"; };
 		4000D03D57DCBA913402BC0C162DF44A /* WhiteRectangleConfig.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteRectangleConfig.h; path = Whiteboard/Classes/Object/WhiteRectangleConfig.h; sourceTree = "<group>"; };
-		42245FD1F9D6630776937DD1EC018478 /* appliance-worker-full-source.00fa07a3.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "appliance-worker-full-source.00fa07a3.js"; path = "Whiteboard/Resource/appliance-worker-full-source.00fa07a3.js"; sourceTree = "<group>"; };
 		42AC6A71A683D9B98531DABC94C4A6EA /* WhiteCameraConfig.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteCameraConfig.m; path = Whiteboard/Classes/Object/WhiteCameraConfig.m; sourceTree = "<group>"; };
 		42CAC851DC4C9A848E4199D1AA3E8B28 /* WhiteBroadcastState.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteBroadcastState.m; path = Whiteboard/Classes/Room/WhiteBroadcastState.m; sourceTree = "<group>"; };
 		441CA7176420CC77047258F6B7AD4C49 /* Localizable.strings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -552,6 +546,7 @@
 		544B4572264949DF4EDAA5A1F15C99B7 /* BridgeCallRecorder.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = BridgeCallRecorder.h; path = Whiteboard/Classes/SDK/BridgeCallRecorder.h; sourceTree = "<group>"; };
 		555989EAA80391712543ED095403EB49 /* ConstraintRelatableTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintRelatableTarget.swift; path = Sources/ConstraintRelatableTarget.swift; sourceTree = "<group>"; };
 		56D121C6F4C14F9FA1975D17AE26CF9F /* Pods-Fastboard_Example.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Fastboard_Example.modulemap"; sourceTree = "<group>"; };
+		56D792AB653E958C50F2BAEB19D652A9 /* adc4096 */ = {isa = PBXFileReference; includeInIndex = 1; name = adc4096; path = Whiteboard/Resource/adc4096; sourceTree = "<group>"; };
 		575B42865155C27CBE58D4984B39A5CB /* Whiteboard-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Whiteboard-prefix.pch"; sourceTree = "<group>"; };
 		5879D2368BDD65CBE8D7EE4C9D71BD62 /* WhiteMemberState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteMemberState.h; path = Whiteboard/Classes/Object/WhiteMemberState.h; sourceTree = "<group>"; };
 		587A5A8F373B254ED4CE8DF7EDB4D846 /* WhiteProjectorQueryResult.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteProjectorQueryResult.m; path = Whiteboard/Classes/Converter/Projector/WhiteProjectorQueryResult.m; sourceTree = "<group>"; };
@@ -571,6 +566,7 @@
 		5D763ED360CA8CA8C4A40C7D27020AA6 /* WhiteAudioPcmDataDelegate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteAudioPcmDataDelegate.m; path = Whiteboard/Classes/Displayer/WhiteAudioPcmDataDelegate.m; sourceTree = "<group>"; };
 		5E1105CB0BFB569A293B174CCE4465F0 /* ConstraintAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintAttributes.swift; path = Sources/ConstraintAttributes.swift; sourceTree = "<group>"; };
 		5EF440954DE771EEDDB60382658F2019 /* WhiteAdvanceConvertProgressPolling.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteAdvanceConvertProgressPolling.h; path = Whiteboard/Classes/Converter/WhiteAdvanceConvertProgressPolling.h; sourceTree = "<group>"; };
+		5F53947156A27CE085710286EF3A872B /* runtime.1e15a306.js */ = {isa = PBXFileReference; includeInIndex = 1; name = runtime.1e15a306.js; path = Whiteboard/Resource/runtime.1e15a306.js; sourceTree = "<group>"; };
 		5FA0C802185A8CB323CD5D2607A2B985 /* WhiteRoomState.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteRoomState.m; path = Whiteboard/Classes/Room/WhiteRoomState.m; sourceTree = "<group>"; };
 		6163FE2ACB1B5EE17DF38D7980882F86 /* WhiteSDK+Replayer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "WhiteSDK+Replayer.m"; path = "Whiteboard/Classes/Replayer/WhiteSDK+Replayer.m"; sourceTree = "<group>"; };
 		617D570736D0D862E203756778E93C8C /* ResourceBundle-Icons-Fastboard-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-Icons-Fastboard-Info.plist"; sourceTree = "<group>"; };
@@ -582,6 +578,7 @@
 		642EF46AD3C4FCCE0283A8C7608C00D9 /* SnapKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "SnapKit-Info.plist"; sourceTree = "<group>"; };
 		655CE9B4D1DB0261D0E54F7059679441 /* WhiteSceneState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteSceneState.h; path = Whiteboard/Classes/Object/WhiteSceneState.h; sourceTree = "<group>"; };
 		656BFECF4F3B6E88E8F78395C2484C03 /* WhiteWebViewInjection.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteWebViewInjection.h; path = Whiteboard/Classes/Displayer/WhiteWebViewInjection.h; sourceTree = "<group>"; };
+		6571BDD55EE9DAD6A9D4DC7F004EC5F3 /* web-sdk.1c9e597a.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "web-sdk.1c9e597a.js"; path = "Whiteboard/Resource/web-sdk.1c9e597a.js"; sourceTree = "<group>"; };
 		65B06298D0E5002585B49C04EB83750C /* Fastboard-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Fastboard-dummy.m"; sourceTree = "<group>"; };
 		65D2D32B77C6E54F870E8DB578E91BFB /* WhiteWindowDocsEventOptions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteWindowDocsEventOptions.h; path = Whiteboard/Classes/Room/WhiteWindowDocsEventOptions.h; sourceTree = "<group>"; };
 		65F0815C86C619FFE01D073F1AB11628 /* WhiteCommonCallbacks.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteCommonCallbacks.h; path = Whiteboard/Classes/Displayer/WhiteCommonCallbacks.h; sourceTree = "<group>"; };
@@ -595,6 +592,7 @@
 		6AF279AB629184C658EFA156D552216E /* Fastboard */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Fastboard; path = Fastboard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C1343C6FF99A2FAB6224377F25AB023 /* WhiteRoomMember.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteRoomMember.h; path = Whiteboard/Classes/Object/WhiteRoomMember.h; sourceTree = "<group>"; };
 		6EE6C56C9913EF3B33A85AE2AC59C3C1 /* FastRoomOperationItem+NeedDelete.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "FastRoomOperationItem+NeedDelete.swift"; sourceTree = "<group>"; };
+		6EF6416B52FD9BD1B446D77EC8DF30BE /* appliance-worker-sub-source.31d1916e.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "appliance-worker-sub-source.31d1916e.js"; path = "Whiteboard/Resource/appliance-worker-sub-source.31d1916e.js"; sourceTree = "<group>"; };
 		7048334ED0BD77B6354732535BE2A371 /* Masonry.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = Masonry.modulemap; sourceTree = "<group>"; };
 		7092D522840A27D3F3446E9DFEC23B79 /* SubPanelView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubPanelView.swift; sourceTree = "<group>"; };
 		7100C2AEA5EAD2FC3C85BC3F2C4D03C6 /* WhiteRoomCallbacks.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteRoomCallbacks.m; path = Whiteboard/Classes/Room/WhiteRoomCallbacks.m; sourceTree = "<group>"; };
@@ -623,6 +621,7 @@
 		7DE04F25DA0195FC95944AD4A39E027B /* WhitePlayerEvent.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhitePlayerEvent.m; path = Whiteboard/Classes/Replayer/WhitePlayerEvent.m; sourceTree = "<group>"; };
 		7E0E0F877FC84AB2E164E3EB78964B5C /* FastRoomOperationItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastRoomOperationItem.swift; sourceTree = "<group>"; };
 		7F0443343E6401F8C345B38925454B03 /* WhiteWindowParams.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteWindowParams.h; path = Whiteboard/Classes/Object/WhiteWindowParams.h; sourceTree = "<group>"; };
+		80A0631885C5655537C1F616977166C7 /* appliance-worker-full-source.00fa07a3.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "appliance-worker-full-source.00fa07a3.js"; path = "Whiteboard/Resource/appliance-worker-full-source.00fa07a3.js"; sourceTree = "<group>"; };
 		81498288D81A6CC0804B45BCAD2F80BB /* WhiteRoomMember.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteRoomMember.m; path = Whiteboard/Classes/Object/WhiteRoomMember.m; sourceTree = "<group>"; };
 		826795FBAEC2583C68D7750D6624F02C /* Fastboard-LocalizedStrings */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "Fastboard-LocalizedStrings"; path = LocalizedStrings.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		829CA6B4C333D21259BCB1C5CD4A9247 /* WhiteMemberInformation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteMemberInformation.h; path = Whiteboard/Classes/Object/WhiteMemberInformation.h; sourceTree = "<group>"; };
@@ -637,23 +636,24 @@
 		87D540F30497E417555557A1A829E5E7 /* FastRoomDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastRoomDelegate.swift; sourceTree = "<group>"; };
 		8845DFBADBC015CFE81E6FE8F6D2E331 /* SyncedStore.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = SyncedStore.m; path = Whiteboard/Classes/Displayer/SyncedStore.m; sourceTree = "<group>"; };
 		88B64634C5D99DB2961B3AD83130190A /* Pods-OCExample-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-OCExample-acknowledgements.markdown"; sourceTree = "<group>"; };
+		88F6DBF0A875430D825AD85186FCB7D0 /* netless.css */ = {isa = PBXFileReference; includeInIndex = 1; name = netless.css; path = Whiteboard/Resource/netless.css; sourceTree = "<group>"; };
 		89460B1DE143E2590E2CB978897D39A4 /* WhiteCameraState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteCameraState.h; path = Whiteboard/Classes/Object/WhiteCameraState.h; sourceTree = "<group>"; };
-		89937EACBFC5C18D8F84447C93700267 /* netless.css */ = {isa = PBXFileReference; includeInIndex = 1; name = netless.css; path = Whiteboard/Resource/netless.css; sourceTree = "<group>"; };
 		8A3D24BEFD1F13760388C733F6D63CF0 /* NSObject+White_YYModel.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+White_YYModel.h"; path = "White_YYModel/NSObject+White_YYModel.h"; sourceTree = "<group>"; };
 		8AF68BC1A412A858052B358EEAB98362 /* SnapKit.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = SnapKit.modulemap; sourceTree = "<group>"; };
 		8B2AFD1D93384CE2CEA73481125F9496 /* WhiteSliderView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteSliderView.m; path = Whiteboard/Classes/NativeReplayer/WhiteSliderView.m; sourceTree = "<group>"; };
 		8B5FA9D27FC20D6590AC314CD4534E21 /* WhiteConsts.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteConsts.m; path = Whiteboard/Classes/Object/WhiteConsts.m; sourceTree = "<group>"; };
+		8BBAFB1AB7B2EDC1181D9B42A898BD13 /* vendor.1e0286ff.js */ = {isa = PBXFileReference; includeInIndex = 1; name = vendor.1e0286ff.js; path = Whiteboard/Resource/vendor.1e0286ff.js; sourceTree = "<group>"; };
 		8C8636BE0E6768D64B2F09124E4151BF /* BridgeCallRecorder.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = BridgeCallRecorder.m; path = Whiteboard/Classes/SDK/BridgeCallRecorder.m; sourceTree = "<group>"; };
 		8D09BB40488DE7527B5989EBE2D47B84 /* View+MASShorthandAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "View+MASShorthandAdditions.h"; path = "Masonry/View+MASShorthandAdditions.h"; sourceTree = "<group>"; };
 		8DC09BFBA27FE79425F6C5A8ED26CC8B /* ConstraintViewDSL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintViewDSL.swift; path = Sources/ConstraintViewDSL.swift; sourceTree = "<group>"; };
 		8F6F4E243C213155B5932F44733D49FA /* White_YYModel */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = White_YYModel; path = White_YYModel.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		915CB8856802262EE64D1183793E713E /* MASViewConstraint.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MASViewConstraint.h; path = Masonry/MASViewConstraint.h; sourceTree = "<group>"; };
-		91A06147C154DA28F910772EA0E8291B /* main.css */ = {isa = PBXFileReference; includeInIndex = 1; name = main.css; path = Whiteboard/Resource/main.css; sourceTree = "<group>"; };
 		91DDBC20CF747F5161C5AC79D052F942 /* WhiteSlideCustomLink.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteSlideCustomLink.h; path = Whiteboard/Classes/Object/WhiteSlideCustomLink.h; sourceTree = "<group>"; };
 		92842DC65A4EE2E5A0E11A62B49986FA /* Fastboard-Icons */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "Fastboard-Icons"; path = Icons.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		9333035A47F7397BBD396F284F81E254 /* White_YYModel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = White_YYModel.release.xcconfig; sourceTree = "<group>"; };
 		933E3E43B978648E7EEA0063DA47FDB6 /* ConstraintPriorityTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintPriorityTarget.swift; path = Sources/ConstraintPriorityTarget.swift; sourceTree = "<group>"; };
 		9355227C4413BAAA38C34D1A6CAB7599 /* WhiteConversionInfoV5.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteConversionInfoV5.h; path = Whiteboard/Classes/Converter/V5/WhiteConversionInfoV5.h; sourceTree = "<group>"; };
+		952047DCA023EEEF8793CA6488E01180 /* main.ad803fb2.js */ = {isa = PBXFileReference; includeInIndex = 1; name = main.ad803fb2.js; path = Whiteboard/Resource/main.ad803fb2.js; sourceTree = "<group>"; };
 		95758C556B7BCDEAE008F6B7684967A8 /* WhiteConverterV5.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteConverterV5.h; path = Whiteboard/Classes/Converter/V5/WhiteConverterV5.h; sourceTree = "<group>"; };
 		96E2A6F4A0158429CCE98C45E34B4F9E /* White_YYModel-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "White_YYModel-umbrella.h"; sourceTree = "<group>"; };
 		979486118B3E90C08386079D57962701 /* SnapKit */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = SnapKit; path = SnapKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -662,6 +662,7 @@
 		98EE76F7750A0A0AA16315686ADB32A1 /* FastRoomOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastRoomOverlay.swift; sourceTree = "<group>"; };
 		998C4AECC40E233E8B00F3076367BEB6 /* Pods-Fastboard_Example-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Fastboard_Example-umbrella.h"; sourceTree = "<group>"; };
 		9A5826F96DD1999626BF2C09B2C9BD06 /* UIImage+Bundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "UIImage+Bundle.swift"; sourceTree = "<group>"; };
+		9AB30902A5385AFB1CA4408AA89CF780 /* video.7dc72248.js */ = {isa = PBXFileReference; includeInIndex = 1; name = video.7dc72248.js; path = Whiteboard/Resource/video.7dc72248.js; sourceTree = "<group>"; };
 		9ADDF70C3EC6BFD20B96384BC011C9F4 /* Masonry-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Masonry-Info.plist"; sourceTree = "<group>"; };
 		9C45041B6CB026BE5D338C27ADD8A579 /* Masonry-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Masonry-dummy.m"; sourceTree = "<group>"; };
 		9CD8F149494EB9BC93D2B6334E31A045 /* Masonry-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Masonry-prefix.pch"; sourceTree = "<group>"; };
@@ -691,7 +692,6 @@
 		AB0521FEA95D662AAE7945008FE244BD /* NSLayoutConstraint+MASDebugAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSLayoutConstraint+MASDebugAdditions.h"; path = "Masonry/NSLayoutConstraint+MASDebugAdditions.h"; sourceTree = "<group>"; };
 		AB3DAECE7C35AB3F15A95D2C6EAD5768 /* FastRoomThemeManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastRoomThemeManager.swift; sourceTree = "<group>"; };
 		ABB731E65AEC4DCFA03C3A79D106A1DA /* WhiteCameraBound.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteCameraBound.h; path = Whiteboard/Classes/Object/WhiteCameraBound.h; sourceTree = "<group>"; };
-		ABEE76E48B4D9970B5B0DB263D77B5D5 /* runtime.1e15a306.js */ = {isa = PBXFileReference; includeInIndex = 1; name = runtime.1e15a306.js; path = Whiteboard/Resource/runtime.1e15a306.js; sourceTree = "<group>"; };
 		AC7264CD6B7AEF54ACE34DA759A970EB /* FastRoom+Pencil.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "FastRoom+Pencil.swift"; sourceTree = "<group>"; };
 		ADA10C7C52420FD2A6C4AD3CE0903054 /* NTLDSCallInfo.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = NTLDSCallInfo.m; path = dsbridge/NTLDSCallInfo.m; sourceTree = "<group>"; };
 		ADE64A31479C35B32E5EF2F53288F168 /* Pods-Fastboard_Example-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Fastboard_Example-Info.plist"; sourceTree = "<group>"; };
@@ -705,16 +705,18 @@
 		B3EBD2B2B46A64D17EBBDD9E14692810 /* WhiteConversionInfo.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteConversionInfo.h; path = Whiteboard/Classes/Converter/V4/WhiteConversionInfo.h; sourceTree = "<group>"; };
 		B41FB3084539BB66D936D84EDC1E0D81 /* WhiteSDK.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteSDK.h; path = Whiteboard/Classes/SDK/WhiteSDK.h; sourceTree = "<group>"; };
 		B43929320E40A048DEF21A95905050F2 /* Whiteboard-Whiteboard */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "Whiteboard-Whiteboard"; path = Whiteboard.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		B518295E6D48FE4D306BA0D104F3D132 /* bridge-source.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = "bridge-source.txt"; path = "Whiteboard/Resource/bridge-source.txt"; sourceTree = "<group>"; };
 		B5248823CAA44B173B9BAE91A1613F47 /* WhiteWindowParams.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteWindowParams.m; path = Whiteboard/Classes/Object/WhiteWindowParams.m; sourceTree = "<group>"; };
 		B58FD92E4C1EC3D919E1F93834E1EF80 /* ConstraintLayoutGuide.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintLayoutGuide.swift; path = Sources/ConstraintLayoutGuide.swift; sourceTree = "<group>"; };
+		B647279A081D17A376FB284A03ED8DAD /* netless.4fffe9cb.js */ = {isa = PBXFileReference; includeInIndex = 1; name = netless.4fffe9cb.js; path = Whiteboard/Resource/netless.4fffe9cb.js; sourceTree = "<group>"; };
 		B678077B92DD710C5FE13437B4DC4E5F /* SyncedStore+Private.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "SyncedStore+Private.h"; path = "Whiteboard/Classes/Displayer/SyncedStore+Private.h"; sourceTree = "<group>"; };
+		B762DDCFA093AB40B77B704F71B45B58 /* main.css */ = {isa = PBXFileReference; includeInIndex = 1; name = main.css; path = Whiteboard/Resource/main.css; sourceTree = "<group>"; };
 		B7651BCD7CE987057C3A6C49BC4CBF53 /* NTLBridge.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = NTLBridge.debug.xcconfig; sourceTree = "<group>"; };
 		B7C171A16957CE778AF0C4C4BF1C555C /* WhiteConversionInfoV5.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteConversionInfoV5.m; path = Whiteboard/Classes/Converter/V5/WhiteConversionInfoV5.m; sourceTree = "<group>"; };
 		B883E52878E9C9E670DCC9C2A5CA2CD8 /* Pods-Fastboard_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Fastboard_Example.release.xcconfig"; sourceTree = "<group>"; };
 		B8B518D50CF13D7444241C4C4745BDC9 /* ConstraintMakerRelatable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerRelatable.swift; path = Sources/ConstraintMakerRelatable.swift; sourceTree = "<group>"; };
 		B8DF2CD66F603FE3334734BDB5089B43 /* View+MASAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "View+MASAdditions.h"; path = "Masonry/View+MASAdditions.h"; sourceTree = "<group>"; };
 		B94CD827EAEA03FE7819D52C3840721D /* FastRoom+FastPanelControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "FastRoom+FastPanelControl.swift"; sourceTree = "<group>"; };
-		B95BD0440D7850F29B9DA8C997A069A4 /* bridge-source.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = "bridge-source.txt"; path = "Whiteboard/Resource/bridge-source.txt"; sourceTree = "<group>"; };
 		B9A91C77F9BD3F3A17DFC49D119EA90A /* Fastboard-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Fastboard-prefix.pch"; sourceTree = "<group>"; };
 		BA45EF8AC26D29B9C2D2BC5CB37AE720 /* NTLBridge-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "NTLBridge-Info.plist"; sourceTree = "<group>"; };
 		BA4BF0003C88580645DE1DA2A5389222 /* WhiteAppParam.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteAppParam.h; path = Whiteboard/Classes/Object/WhiteAppParam.h; sourceTree = "<group>"; };
@@ -734,7 +736,6 @@
 		C2FEABBD9CC4B25F2E77A73C302E155D /* WhitePlayer.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhitePlayer.h; path = Whiteboard/Classes/Replayer/WhitePlayer.h; sourceTree = "<group>"; };
 		C464D55F789FF07A7C2635B2622EE9E8 /* UIView+Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "UIView+Theme.swift"; sourceTree = "<group>"; };
 		C4656F9498515246ED8012750ECF2515 /* WhiteGlobalState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteGlobalState.h; path = Whiteboard/Classes/Displayer/WhiteGlobalState.h; sourceTree = "<group>"; };
-		C4941A09A1665CF501017B7EED6FE5E7 /* main.b11e67e7.js */ = {isa = PBXFileReference; includeInIndex = 1; name = main.b11e67e7.js; path = Whiteboard/Resource/main.b11e67e7.js; sourceTree = "<group>"; };
 		C5A74A223FB10B913CF43188F0CD3BEC /* NSObject+White_YYModel.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+White_YYModel.m"; path = "White_YYModel/NSObject+White_YYModel.m"; sourceTree = "<group>"; };
 		C6E8219536CE8C5613BBD1F1D56723B9 /* WhiteGlobalState.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteGlobalState.m; path = Whiteboard/Classes/Displayer/WhiteGlobalState.m; sourceTree = "<group>"; };
 		C790BC48ADFDBAC09F7B0B3165AF146C /* UIColor+Convince.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "UIColor+Convince.swift"; sourceTree = "<group>"; };
@@ -749,7 +750,6 @@
 		CD41230DC21E9354C92985C7412B9746 /* SnapKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SnapKit-prefix.pch"; sourceTree = "<group>"; };
 		CD8397AE15EE525892DE324A43073D73 /* FastRoomError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastRoomError.swift; sourceTree = "<group>"; };
 		CE74D31C0C02ECD1D1DCEE95D7EFDEA3 /* WhiteRoomCallbacks.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteRoomCallbacks.h; path = Whiteboard/Classes/Room/WhiteRoomCallbacks.h; sourceTree = "<group>"; };
-		CEE352BEB82BD642CB39EF2A203C331E /* 94e1dea */ = {isa = PBXFileReference; includeInIndex = 1; name = 94e1dea; path = Whiteboard/Resource/94e1dea; sourceTree = "<group>"; };
 		CEE3E4007E8EB56CAE10916B54515C8B /* Localizable.strings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		CF10F62B8E0AC88C40D4FF252F5ADE4C /* String+localized.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "String+localized.swift"; sourceTree = "<group>"; };
 		CFB3522B3DE713816840CAA01A21897E /* ReconnectingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReconnectingView.swift; sourceTree = "<group>"; };
@@ -772,7 +772,6 @@
 		E132B8BCE8CECF34207B48125C45D2AE /* UIImage+tint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "UIImage+tint.swift"; sourceTree = "<group>"; };
 		E2088EEC3EE0E294C243FED3ABE88C23 /* WhiteScene.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteScene.h; path = Whiteboard/Classes/Object/WhiteScene.h; sourceTree = "<group>"; };
 		E27348FEAE7BA3EE91E0613EC1243C36 /* SnapKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SnapKit.release.xcconfig; sourceTree = "<group>"; };
-		E2F09C439683840F9D3A9BD97A0C5712 /* netless.4fffe9cb.js */ = {isa = PBXFileReference; includeInIndex = 1; name = netless.4fffe9cb.js; path = Whiteboard/Resource/netless.4fffe9cb.js; sourceTree = "<group>"; };
 		E3C43EBCF156DCA75F3A8BC286D9A60D /* Whiteboard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Whiteboard.release.xcconfig; sourceTree = "<group>"; };
 		E3E059363438B8F44209ABD2404D092C /* ConstraintLayoutSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintLayoutSupport.swift; path = Sources/ConstraintLayoutSupport.swift; sourceTree = "<group>"; };
 		E47BFD85204CA69589D9FC89A7465E2A /* Debugging.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Debugging.swift; path = Sources/Debugging.swift; sourceTree = "<group>"; };
@@ -796,6 +795,7 @@
 		EBC02B83F0E9D5C9FDC5979BCB29264D /* NTLInternalApis.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = NTLInternalApis.h; path = dsbridge/NTLInternalApis.h; sourceTree = "<group>"; };
 		EE612C635FA401C355C0452EA8ABE731 /* White_YYModel-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "White_YYModel-dummy.m"; sourceTree = "<group>"; };
 		EE7F1A64310A6CD9BDDFB7688503A735 /* WhiteBroadcastState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteBroadcastState.h; path = Whiteboard/Classes/Room/WhiteBroadcastState.h; sourceTree = "<group>"; };
+		EF5ECF132D7D256E78E8F6414FA5C0C0 /* vendor.css */ = {isa = PBXFileReference; includeInIndex = 1; name = vendor.css; path = Whiteboard/Resource/vendor.css; sourceTree = "<group>"; };
 		EFCDDB5995BBC444C81C9917AB80D2D3 /* WhiteFontFace.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteFontFace.h; path = Whiteboard/Classes/Object/WhiteFontFace.h; sourceTree = "<group>"; };
 		F0338389419E68AEFD04E7D4371B9E7B /* WhiteAudioEffectMixerBridge.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteAudioEffectMixerBridge.m; path = Whiteboard/Classes/Displayer/WhiteAudioEffectMixerBridge.m; sourceTree = "<group>"; };
 		F0948C1681C8368D53EB2B05D455B7A5 /* FastProxy.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = FastProxy.h; sourceTree = "<group>"; };
@@ -803,7 +803,7 @@
 		F45EB2A253969391DC60DCE0E73A0110 /* RoomLifecycle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoomLifecycle.swift; sourceTree = "<group>"; };
 		F51A218228DDAAD1D89808676893F2D3 /* DelegateProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DelegateProxy.swift; sourceTree = "<group>"; };
 		F5DE74A32F46AF93862BF0ACADA1E68B /* WhiteBoardView.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = WhiteBoardView.h; path = Whiteboard/Classes/Displayer/WhiteBoardView.h; sourceTree = "<group>"; };
-		F65DA5C99B6BE85D77C70A8C429C3BC8 /* appliance-worker-sub-source.31d1916e.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "appliance-worker-sub-source.31d1916e.js"; path = "Whiteboard/Resource/appliance-worker-sub-source.31d1916e.js"; sourceTree = "<group>"; };
+		F5F140D95A9A193A9CBB13067BFF00A2 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; name = index.html; path = Whiteboard/Resource/index.html; sourceTree = "<group>"; };
 		F670C0285F818F4B42C74E57FD24D11C /* NTLJSBUtil.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = NTLJSBUtil.h; path = dsbridge/NTLJSBUtil.h; sourceTree = "<group>"; };
 		F6A84EC7952256B760E8CEA443C678E4 /* Fastboard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Fastboard.release.xcconfig; sourceTree = "<group>"; };
 		F830ED17CEBBF063AD90FEDFD58A07DF /* WhiteSlidePageState.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = WhiteSlidePageState.m; path = Whiteboard/Classes/Object/WhiteSlidePageState.m; sourceTree = "<group>"; };
@@ -1463,27 +1463,6 @@
 			path = "../Target Support Files/NTLBridge";
 			sourceTree = "<group>";
 		};
-		C2FACB920C141BE4AE87307C0E832C4D /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				CEE352BEB82BD642CB39EF2A203C331E /* 94e1dea */,
-				42245FD1F9D6630776937DD1EC018478 /* appliance-worker-full-source.00fa07a3.js */,
-				F65DA5C99B6BE85D77C70A8C429C3BC8 /* appliance-worker-sub-source.31d1916e.js */,
-				B95BD0440D7850F29B9DA8C997A069A4 /* bridge-source.txt */,
-				1476C03C1C312D7ED2C28D78CD4B69A6 /* index.html */,
-				91A06147C154DA28F910772EA0E8291B /* main.css */,
-				C4941A09A1665CF501017B7EED6FE5E7 /* main.b11e67e7.js */,
-				89937EACBFC5C18D8F84447C93700267 /* netless.css */,
-				E2F09C439683840F9D3A9BD97A0C5712 /* netless.4fffe9cb.js */,
-				ABEE76E48B4D9970B5B0DB263D77B5D5 /* runtime.1e15a306.js */,
-				394C0ECE2E3ADD2D294678F4F0034826 /* vendor.css */,
-				34E5A80E2913C2031FBA9477357943BF /* vendor.1e0286ff.js */,
-				1CDA1C3926D56CDAD4D598308B5C4A4C /* video.7dc72248.js */,
-				241AF057881BC7922B98A1C1C40DFD34 /* web-sdk.1c9e597a.js */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-		};
 		C37ECC33597DF82ADFEE4C59B6B3AAE6 /* Public */ = {
 			isa = PBXGroup;
 			children = (
@@ -1499,7 +1478,7 @@
 		C3E4E9CF82B46A0AF3518E76AD9C4ED4 /* Resource */ = {
 			isa = PBXGroup;
 			children = (
-				C2FACB920C141BE4AE87307C0E832C4D /* Resources */,
+				E361A8D494A3CD8FC7919E5ED4341BD1 /* Resources */,
 			);
 			name = Resource;
 			sourceTree = "<group>";
@@ -1545,6 +1524,27 @@
 				5811AB9371E3B06C0FC7D181B9776A0F /* Pods-OCExample */,
 			);
 			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		E361A8D494A3CD8FC7919E5ED4341BD1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				56D792AB653E958C50F2BAEB19D652A9 /* adc4096 */,
+				80A0631885C5655537C1F616977166C7 /* appliance-worker-full-source.00fa07a3.js */,
+				6EF6416B52FD9BD1B446D77EC8DF30BE /* appliance-worker-sub-source.31d1916e.js */,
+				B518295E6D48FE4D306BA0D104F3D132 /* bridge-source.txt */,
+				F5F140D95A9A193A9CBB13067BFF00A2 /* index.html */,
+				B762DDCFA093AB40B77B704F71B45B58 /* main.css */,
+				952047DCA023EEEF8793CA6488E01180 /* main.ad803fb2.js */,
+				88F6DBF0A875430D825AD85186FCB7D0 /* netless.css */,
+				B647279A081D17A376FB284A03ED8DAD /* netless.4fffe9cb.js */,
+				5F53947156A27CE085710286EF3A872B /* runtime.1e15a306.js */,
+				EF5ECF132D7D256E78E8F6414FA5C0C0 /* vendor.css */,
+				8BBAFB1AB7B2EDC1181D9B42A898BD13 /* vendor.1e0286ff.js */,
+				9AB30902A5385AFB1CA4408AA89CF780 /* video.7dc72248.js */,
+				6571BDD55EE9DAD6A9D4DC7F004EC5F3 /* web-sdk.1c9e597a.js */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 		E4801F62A6B08CD9B5410329F1A18FDE /* iOS */ = {
@@ -1779,7 +1779,7 @@
 			buildPhases = (
 				8D8972B57469D610CF89836051BB2366 /* Sources */,
 				8458F7B431C510CB924012FB1200A276 /* Frameworks */,
-				E1A539124B8167D6460B7BDC277E70F0 /* Resources */,
+				E1CD852AE4B2CA0206DFB39CBD9C2280 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -2090,24 +2090,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E1A539124B8167D6460B7BDC277E70F0 /* Resources */ = {
+		E1CD852AE4B2CA0206DFB39CBD9C2280 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BBFDD5C493EA5E19EA91D3F1B14D9639 /* 94e1dea in Resources */,
-				AB0279CB41B2B65DCAB3D3CEE47A7389 /* appliance-worker-full-source.00fa07a3.js in Resources */,
-				824A2879B9FBB98128BBD1B494C43B08 /* appliance-worker-sub-source.31d1916e.js in Resources */,
-				EE2883BCF4D2A78BBADA266AB2E6DCAC /* bridge-source.txt in Resources */,
-				534E0648C66902702BCE9483D5B72EBB /* index.html in Resources */,
-				389F864C0A54FF62435CB633D4BCD268 /* main.css in Resources */,
-				F9F41AD630789D7B7D6B4B1DBBFB5B16 /* main.b11e67e7.js in Resources */,
-				69E896E273D2042139035BDD4BABADF9 /* netless.css in Resources */,
-				3D3A9EFD0F61FC2EB7D4B557B3CB14E6 /* netless.4fffe9cb.js in Resources */,
-				543D1053F9F302049A0DB3BB2CFF83C4 /* runtime.1e15a306.js in Resources */,
-				615C5330DA4C8B5586335A7CA3B2B2E2 /* vendor.css in Resources */,
-				0FB571DA73396AF5AB480D59B5D68A4D /* vendor.1e0286ff.js in Resources */,
-				5FF129D75EF929DCD9E171342635597B /* video.7dc72248.js in Resources */,
-				E252EA190621F9B3B036ABA9C45BA5B0 /* web-sdk.1c9e597a.js in Resources */,
+				6C0AC6B5876A198FE7129F165D74F975 /* adc4096 in Resources */,
+				772D98566499BF4627D8C7D2F900FD63 /* appliance-worker-full-source.00fa07a3.js in Resources */,
+				B1B71239F1CE5E1138E38A7E9D32ECE2 /* appliance-worker-sub-source.31d1916e.js in Resources */,
+				A5F08E5EF374704E7445B0E75D7CB910 /* bridge-source.txt in Resources */,
+				5D63449428BD7DBECEE4AB3BCE3B520E /* index.html in Resources */,
+				23D106C0A794AD95D736B4F5060B357B /* main.css in Resources */,
+				E163F37A6064B1EBC9DC37DE0C5FA78B /* main.ad803fb2.js in Resources */,
+				AD58D899C79BCDA66BB2B49B69CB33E3 /* netless.css in Resources */,
+				C630546A7D8C10636879AE74B3A496DA /* netless.4fffe9cb.js in Resources */,
+				D720A9780865EA1850E507D9288DD87D /* runtime.1e15a306.js in Resources */,
+				667EB1A9EE361AE4F1277CD8B3E8522E /* vendor.css in Resources */,
+				72FFAC9587D9B6E61B3ACCEF5A0C0633 /* vendor.1e0286ff.js in Resources */,
+				74C70960FFCD377088697BE74F4A1A49 /* video.7dc72248.js in Resources */,
+				C0C8A8A2E972A1B4DF91699F731030DA /* web-sdk.1c9e597a.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

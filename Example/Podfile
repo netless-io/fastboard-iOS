@@ -4,7 +4,7 @@ platform :ios, '12.0'
 
 def share
   pod 'Fastboard', :path => '../'
-  pod 'Whiteboard', '2.16.152'
+  pod 'Whiteboard', :git => 'https://github.com/netless-io/Whiteboard-iOS.git', :tag => '2.16.153'
 end
 
 
